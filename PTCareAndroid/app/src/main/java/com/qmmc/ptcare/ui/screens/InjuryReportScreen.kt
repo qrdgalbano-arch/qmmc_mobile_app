@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -62,7 +62,8 @@ fun InjuryReportScreen(
     onSubmitReport: (BodyArea, String, Int?) -> Unit
 ) {
     val colors = PtCareTheme.colors
-    var selectedArea by rememberSaveable { mutableStateOf(BodyArea.KNEE) }
+    var selectedAreaNames by rememberSaveable { mutableStateOf(listOf(BodyArea.KNEE.name)) }
+    var otherBodyArea by rememberSaveable { mutableStateOf("") }
     var description by rememberSaveable {
         mutableStateOf(
             if (initialPainScore != null) {
@@ -71,6 +72,11 @@ fun InjuryReportScreen(
         )
     }
     var validationError by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val selectedAreas = selectedAreaNames.mapNotNull { name ->
+        BodyArea.entries.find { it.name == name }
+    }
+    val isOtherSelected = BodyArea.OTHER in selectedAreas
 
     Column(
         modifier = Modifier
@@ -96,21 +102,27 @@ fun InjuryReportScreen(
             verticalArrangement = Arrangement.spacedBy(PtCareDimens.SectionSpacing)
         ) {
             Text(
-                text = "Select body area:",
+                text = "Select body area(s):",
                 style = MaterialTheme.typography.headlineSmall,
                 color = colors.textPrimary
             )
 
-            // Accessible multi-cue selectable chips (color + checkmark icon + border)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 BodyArea.entries.forEach { area ->
-                    val isSelected = area == selectedArea
+                    val isSelected = area in selectedAreas
                     Surface(
-                        onClick = { selectedArea = area },
+                        onClick = {
+                            validationError = null
+                            selectedAreaNames = if (isSelected) {
+                                selectedAreaNames - area.name
+                            } else {
+                                selectedAreaNames + area.name
+                            }
+                        },
                         shape = RoundedCornerShape(PtCareDimens.PillCornerRadius),
                         color = if (isSelected) colors.darkAction else colors.surfacePill,
                         border = BorderStroke(
@@ -120,7 +132,7 @@ fun InjuryReportScreen(
                         modifier = Modifier
                             .heightIn(min = PtCareDimens.MinTouchTarget)
                             .semantics {
-                                role = Role.RadioButton
+                                role = Role.Checkbox
                                 selected = isSelected
                             }
                     ) {
@@ -146,6 +158,39 @@ fun InjuryReportScreen(
                         }
                     }
                 }
+            }
+
+            if (isOtherSelected) {
+                Text(
+                    text = "Specify other body area (required):",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.textPrimary
+                )
+                OutlinedTextField(
+                    value = otherBodyArea,
+                    onValueChange = {
+                        otherBodyArea = it
+                        validationError = null
+                    },
+                    placeholder = {
+                        Text(
+                            text = "e.g., Lower back, calf, shoulder",
+                            color = colors.textSecondary
+                        )
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedContainerColor = colors.surfaceCard,
+                        unfocusedContainerColor = colors.surfaceCard,
+                        focusedBorderColor = colors.borderStrong,
+                        unfocusedBorderColor = colors.border,
+                        focusedTextColor = colors.textPrimary,
+                        unfocusedTextColor = colors.textPrimary
+                    ),
+                    modifier = Modifier.fillMaxWidth()
+                )
             }
 
             Text(
@@ -195,11 +240,28 @@ fun InjuryReportScreen(
             PtCareActionButton(
                 text = if (isOnline) "Submit Report" else "Send Later (Offline)",
                 onClick = {
-                    if (description.isBlank()) {
-                        validationError = "Please describe your pain or injury before submitting."
-                    } else {
-                        onSubmitReport(selectedArea, description, initialPainScore)
-                        onBackClick()
+                    when {
+                        selectedAreas.isEmpty() -> {
+                            validationError = "Please select at least one body area."
+                        }
+                        isOtherSelected && otherBodyArea.isBlank() -> {
+                            validationError = "Please specify the other body area."
+                        }
+                        description.isBlank() -> {
+                            validationError = "Please describe your pain or injury before submitting."
+                        }
+                        else -> {
+                            val areaSummary = selectedAreas.joinToString(", ") { area ->
+                                if (area == BodyArea.OTHER) "Other (${otherBodyArea.trim()})" else area.label
+                            }
+                            val finalDescription = if (selectedAreas.size > 1 || isOtherSelected) {
+                                "[Body Areas: $areaSummary] ${description.trim()}"
+                            } else {
+                                description.trim()
+                            }
+                            onSubmitReport(selectedAreas.first(), finalDescription, initialPainScore)
+                            onBackClick()
+                        }
                     }
                 },
                 containerColor = if (isOnline) colors.darkAction else colors.surfaceTile,

@@ -1,8 +1,9 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,10 +12,10 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -22,13 +23,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Phone
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,15 +40,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.qmmc.ptcare.model.PatientProfile
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.components.PtCareTopBar
+import com.qmmc.ptcare.ui.components.PtCareTopBarPill
 import com.qmmc.ptcare.ui.theme.PtCareDimens
 import com.qmmc.ptcare.ui.theme.PtCareTheme
 
-/**
- * My Info Screen (Page 21 + Contact Information from Page 22).
- */
 @Composable
 fun MyInfoScreen(
     patient: PatientProfile,
@@ -58,6 +58,7 @@ fun MyInfoScreen(
     val colors = PtCareTheme.colors
     var showDiagnosisDialog by rememberSaveable { mutableStateOf(false) }
     var showContactDialog by rememberSaveable { mutableStateOf(false) }
+    var enlargedAvatarLabel by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -77,7 +78,6 @@ fun MyInfoScreen(
                 .verticalScroll(rememberScrollState()),
             verticalArrangement = Arrangement.spacedBy(PtCareDimens.SectionSpacing)
         ) {
-            // Profile Header Banner (Page 21)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -91,12 +91,13 @@ fun MyInfoScreen(
                         .size(132.dp)
                         .clip(CircleShape)
                         .background(Color.White)
-                        .border(2.dp, colors.borderStrong, CircleShape),
+                        .border(2.dp, colors.borderStrong, CircleShape)
+                        .clickable { enlargedAvatarLabel = patient.fullName },
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.Person,
-                        contentDescription = "Patient profile avatar",
+                        contentDescription = "Patient profile avatar, tap to enlarge",
                         tint = colors.textPrimary,
                         modifier = Modifier.size(84.dp)
                     )
@@ -116,7 +117,6 @@ fun MyInfoScreen(
                 )
             }
 
-            // Clinical Info Card (Page 21)
             Surface(
                 shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
                 color = colors.surfaceTile,
@@ -157,12 +157,13 @@ fun MyInfoScreen(
                                 .size(48.dp)
                                 .clip(CircleShape)
                                 .background(Color.White)
-                                .border(1.5.dp, colors.borderStrong, CircleShape),
+                                .border(1.5.dp, colors.borderStrong, CircleShape)
+                                .clickable { enlargedAvatarLabel = patient.attendingTherapist },
                             contentAlignment = Alignment.Center
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.Person,
-                                contentDescription = null,
+                                contentDescription = "Therapist profile avatar, tap to enlarge",
                                 tint = colors.textPrimary,
                                 modifier = Modifier.size(30.dp)
                             )
@@ -193,7 +194,6 @@ fun MyInfoScreen(
 
                     HorizontalDivider(color = colors.divider)
 
-                    // Contact Information tile (from Page 22)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -221,53 +221,169 @@ fun MyInfoScreen(
         }
     }
 
+    // Issue 5: Full-screen PT Diagnosis with Close button at the upper right
     if (showDiagnosisDialog) {
-        AlertDialog(
+        Dialog(
             onDismissRequest = { showDiagnosisDialog = false },
-            title = { Text("PT Diagnosis") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(
-                        text = patient.diagnosisTitle,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(text = patient.diagnosisNotes)
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { showDiagnosisDialog = false },
-                    modifier = Modifier.heightIn(min = PtCareDimens.MinTouchTarget)
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                modifier = Modifier.fillMaxSize(),
+                color = colors.background
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
                 ) {
-                    Text("Close")
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = PtCareDimens.ScreenHorizontalPadding, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "PT Diagnosis",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        PtCareTopBarPill(
+                            text = "Close",
+                            onClick = { showDiagnosisDialog = false }
+                        )
+                    }
+
+                    HorizontalDivider(color = colors.divider)
+
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                    ) {
+                        Text(
+                            text = patient.diagnosisTitle,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        Text(
+                            text = patient.diagnosisNotes,
+                            style = MaterialTheme.typography.titleLarge,
+                            lineHeight = 32.sp,
+                            color = colors.textPrimary
+                        )
+                    }
                 }
             }
-        )
+        }
     }
 
+    // Issue 6: Larger Contact Information prompt for elderly readability
     if (showContactDialog) {
-        AlertDialog(
+        Dialog(
             onDismissRequest = { showContactDialog = false },
-            title = { Text("Hospital Contact Information") },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(20.dp),
+                color = colors.surface,
+                border = BorderStroke(2.dp, colors.borderStrong),
+                modifier = Modifier
+                    .fillMaxWidth(0.94f)
+                    .padding(16.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(
+                        text = "Hospital Contact Information",
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
+                    )
                     Text(
                         text = patient.hospitalDepartment,
-                        fontWeight = FontWeight.Bold
+                        style = MaterialTheme.typography.headlineSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = colors.textPrimary
                     )
-                    Text("Phone: ${patient.contactPhone}")
-                    Text("Clinic Hours: ${patient.contactHours}")
-                }
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { showContactDialog = false },
-                    modifier = Modifier.heightIn(min = PtCareDimens.MinTouchTarget)
-                ) {
-                    Text("Close")
+                    Text(
+                        text = "Phone: ${patient.contactPhone}",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = colors.textPrimary
+                    )
+                    Text(
+                        text = "Clinic Hours: ${patient.contactHours}",
+                        style = MaterialTheme.typography.titleLarge,
+                        color = colors.textPrimary
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                    PtCareActionButton(
+                        text = "Close",
+                        onClick = { showContactDialog = false },
+                        containerColor = colors.darkAction,
+                        contentColor = colors.onDarkAction,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             }
-        )
+        }
+    }
+
+    // Issue 7: Enlarged profile picture overlay
+    if (enlargedAvatarLabel != null) {
+        Dialog(
+            onDismissRequest = { enlargedAvatarLabel = null },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.85f))
+                    .clickable { enlargedAvatarLabel = null },
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
+                    modifier = Modifier.padding(24.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(280.dp)
+                            .clip(CircleShape)
+                            .background(Color.White)
+                            .border(4.dp, colors.borderStrong, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Person,
+                            contentDescription = "Enlarged profile picture for $enlargedAvatarLabel",
+                            tint = colors.textPrimary,
+                            modifier = Modifier.size(180.dp)
+                        )
+                    }
+                    Text(
+                        text = enlargedAvatarLabel!!,
+                        style = MaterialTheme.typography.headlineMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White,
+                        textAlign = TextAlign.Center
+                    )
+                    PtCareTopBarPill(
+                        text = "Close",
+                        onClick = { enlargedAvatarLabel = null }
+                    )
+                }
+            }
+        }
     }
 }

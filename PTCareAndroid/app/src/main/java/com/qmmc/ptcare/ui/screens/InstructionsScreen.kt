@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -6,7 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +25,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -57,7 +55,6 @@ fun InstructionsScreen(
     val colors = PtCareTheme.colors
     var showStepInstructions by rememberSaveable { mutableStateOf(false) }
     var showDemoModal by rememberSaveable { mutableStateOf(false) }
-    var demoStepIndex by rememberSaveable { mutableIntStateOf(0) }
 
     Column(
         modifier = Modifier
@@ -66,7 +63,7 @@ fun InstructionsScreen(
             .navigationBarsPadding()
     ) {
         PtCareTopBar(
-            title = "Instructions",
+            title = if (showDemoModal) "Video Demo" else "Instructions",
             showHomeButton = true,
             onHomeClick = onHomeClick,
             trailingActionLabel = "Back",
@@ -80,67 +77,46 @@ fun InstructionsScreen(
         )
 
         if (showDemoModal) {
-            // Full-screen Exercise Demo view (Pages 5 & 15)
-            val currentStep = exercise.steps.getOrElse(demoStepIndex) { exercise.steps.first() }
+            // Video demonstration only (no step-by-step modular text)
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(colors.surfaceHero)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.Center
+                    .padding(PtCareDimens.ScreenHorizontalPadding),
+                verticalArrangement = Arrangement.Center,
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .padding(vertical = 16.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color.White),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Image(
+                        painter = painterResource(id = exercise.thumbnailRes),
+                        contentDescription = "${exercise.name} video demonstration",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(16.dp)
+                    )
+                    Icon(
+                        imageVector = Icons.Outlined.OndemandVideo,
+                        contentDescription = null,
+                        tint = colors.textSecondary.copy(alpha = 0.65f),
+                        modifier = Modifier.size(64.dp)
+                    )
+                }
 
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(Color.White)
-                        .padding(20.dp),
-                    contentAlignment = Alignment.Center
+                        .padding(bottom = 16.dp),
+                    contentAlignment = Alignment.CenterEnd
                 ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        Image(
-                            painter = painterResource(id = currentStep.imageRes),
-                            contentDescription = "${exercise.name} demo: Step ${currentStep.stepNumber}, ${currentStep.title}",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height(220.dp)
-                        )
-                        Text(
-                            text = "Step ${currentStep.stepNumber} of ${exercise.steps.size}: ${currentStep.title}",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.textPrimary
-                        )
-                        Text(
-                            text = currentStep.instruction,
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = colors.textPrimary
-                        )
-                    }
-                }
-
-                // Step switcher + Close Demo button (Page 5)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(PtCareDimens.ScreenHorizontalPadding, 20.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    if (exercise.steps.size > 1) {
-                        PtCareTopBarPill(
-                            text = "Next Step (${(demoStepIndex + 1) % exercise.steps.size + 1}/${exercise.steps.size})",
-                            onClick = { demoStepIndex = (demoStepIndex + 1) % exercise.steps.size }
-                        )
-                    } else {
-                        Spacer(modifier = Modifier.size(1.dp))
-                    }
-
                     PtCareTopBarPill(
                         text = "Close Demo",
                         onClick = { showDemoModal = false }
@@ -153,7 +129,6 @@ fun InstructionsScreen(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
             ) {
-                // Charcoal Hero Banner (Pages 3 & 4)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -192,7 +167,6 @@ fun InstructionsScreen(
                     )
                 }
 
-                // Middle Content: Overview (Page 3) or Step-by-Step Instructions (Page 4)
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -200,18 +174,15 @@ fun InstructionsScreen(
                     verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
                 ) {
                     if (!showStepInstructions) {
-                        // Prescription Card (Page 3)
                         InfoSummaryCard(
                             label = "PRESCRIPTION",
                             value = "${exercise.sets} Sets × ${exercise.repsPerSet} Reps"
                         )
-                        // Frequency Card (consistent with Mon/Wed/Fri schedule)
                         InfoSummaryCard(
                             label = "FREQUENCY",
                             value = exercise.scheduleText
                         )
                     } else {
-                        // Scrollable Step-by-Step Instructions Card (Page 4)
                         Surface(
                             shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
                             color = colors.surfaceCardLocked,
@@ -274,14 +245,10 @@ fun InstructionsScreen(
 
                     Spacer(modifier = Modifier.height(4.dp))
 
-                    // Bottom Action Buttons (consistent 52dp height)
                     if (!showStepInstructions) {
                         PtCareActionButton(
                             text = "View Exercise Demo",
-                            onClick = {
-                                demoStepIndex = 0
-                                showDemoModal = true
-                            },
+                            onClick = { showDemoModal = true },
                             containerColor = colors.darkAction,
                             contentColor = colors.onDarkAction,
                             modifier = Modifier.fillMaxWidth()
