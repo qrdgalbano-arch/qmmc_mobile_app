@@ -1,0 +1,38 @@
+[
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable_ic_launcher_foreground.xml.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable-nodpi_img_prone_leg_flexion.webp.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable-nodpi/img_prone_leg_flexion.webp"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable-nodpi_img_brand_ptcare_header.webp.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable-nodpi/img_brand_ptcare_header.webp"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable-nodpi_img_slr_step2_lift.webp.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable-nodpi/img_slr_step2_lift.webp"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable-nodpi_img_slr_step3_lower.webp.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable-nodpi/img_slr_step3_lower.webp"
+    },
+    {
+        "merged": "com.qmmc.ptcare.app-debug-53:/drawable-nodpi_img_slr_step1_setup.webp.flat",
+        "source": "com.qmmc.ptcare.app-main-55:/drawable-nodpi/img_slr_step1_setup.webp"
+    }
+]

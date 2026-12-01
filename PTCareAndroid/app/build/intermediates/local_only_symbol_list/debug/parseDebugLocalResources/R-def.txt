@@ -1,0 +1,14 @@
+R_DEF: Internal format may change without notice
+local
+drawable ic_launcher_background
+drawable ic_launcher_foreground
+drawable img_brand_ptcare_header
+drawable img_prone_leg_flexion
+drawable img_slr_step1_setup
+drawable img_slr_step2_lift
+drawable img_slr_step3_lower
+mipmap ic_launcher
+mipmap ic_launcher_round
+string about_disclaimer
+string app_name
+style Theme.PTCare
