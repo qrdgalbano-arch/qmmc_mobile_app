@@ -1,5 +1,6 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
+import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -36,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -92,6 +94,7 @@ private fun DayPlanCard(
     onViewClick: () -> Unit
 ) {
     val colors = PtCareTheme.colors
+    val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val cardBg = if (plan.isUnlocked) colors.surfaceCard else colors.surfaceCardLocked
     val textColor = if (plan.isUnlocked) colors.textPrimary else colors.textLocked
     val frameColor = if (plan.isUnlocked) colors.frameBlueActive else colors.frameBlueLocked
@@ -118,10 +121,17 @@ private fun DayPlanCard(
             horizontalArrangement = Arrangement.spacedBy(14.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // Left framed exercise thumbnail (Pages 1 & 11)
             Box(
                 modifier = Modifier
-                    .size(120.dp)
+                    .then(
+                        if (isLandscape) {
+                            Modifier
+                                .width(240.dp)
+                                .height(180.dp)
+                        } else {
+                            Modifier.size(120.dp)
+                        }
+                    )
                     .clip(RoundedCornerShape(10.dp))
                     .background(frameColor)
                     .padding(6.dp)
@@ -147,12 +157,11 @@ private fun DayPlanCard(
                         imageVector = Icons.Outlined.OndemandVideo,
                         contentDescription = null,
                         tint = colors.textSecondary.copy(alpha = 0.7f),
-                        modifier = Modifier.size(28.dp)
+                        modifier = Modifier.size(if (isLandscape) 40.dp else 28.dp)
                     )
                 }
             }
 
-            // Right details + action button
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
@@ -203,7 +212,6 @@ private fun DayPlanCard(
                         modifier = Modifier.fillMaxWidth()
                     )
                 } else {
-                    // Accessible locked status badge (color + lock icon + readable WCAG AA contrast)
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()

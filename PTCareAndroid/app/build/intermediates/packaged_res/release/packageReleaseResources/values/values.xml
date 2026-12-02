@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="about_disclaimer">This app is an assistive home-exercise tool for knee osteoarthritis. It does not provide medical advice, diagnose conditions, assess osteoarthritis severity, or support exercises outside its seven programmed routines. It is not intended for unsupervised solo use or other musculoskeletal conditions. Ensure a healthcare professional has cleared the patient for these exercises, and stop immediately if pain occurs.</string>
+    <string name="app_name">PT-CARE</string>
+    <style name="Theme.PTCare" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">@android:color/white</item>
+        <item name="android:navigationBarColor">@android:color/white</item>
+    </style>
+</resources>

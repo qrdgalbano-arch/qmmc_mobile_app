@@ -1,0 +1,308 @@
+-- Merging decision tree log ---
+manifest
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:2:1-27:12
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:2:1-27:12
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:2:1-27:12
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:2:1-27:12
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\73d3a39f2ca5d83a93983b1c7f077360\transformed\navigation-common-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\0daf156ef173497e8b88f2ee6a928349\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\5e243fca022261068001ef14963cc091\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\14e4f24b864070e64411ae610895b3e4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f05d6269b18abfbe483bfe773ac0357b\transformed\navigation-compose-2.8.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\a8032090dd5fe55de9651ef9b9d16398\transformed\material3-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\723f5eed0bb36d3f94f51458d6033798\transformed\activity-compose-1.9.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\f59a84aa8513a8cd8d1f178db8af81b9\transformed\animation-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-ripple-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\7c694ef17a5d92c4f091dd9d6e38599e\transformed\material-ripple-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.animation:animation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\747fc810866b4e65fba0298222da49d8\transformed\animation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\d8080e9789f9a81bd74b377fce488a3f\transformed\foundation-layout-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.foundation:foundation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\5ee52f8142c905e596d1e1e86751bd79\transformed\foundation-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\6877407a0c0bc4faa764239f9563e610\transformed\ui-unit-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\1b79404073d7df12803e89d9aa768511\transformed\ui-geometry-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-util-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\b8a8944af2f4211779fb5b0041611f0c\transformed\ui-util-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\70b194a52ff0f1fa92dd09ee94624237\transformed\ui-tooling-preview-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\26c941ea3096a44fe514a7760e2942ee\transformed\ui-graphics-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-text-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\9f6c1a56faa4a1e022da2cc95a8552d0\transformed\ui-text-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\7ccb77c8f119aebe1f04d96f18fca63c\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\c1b11967d226ac135cd96883e148db1b\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\9153c4de24045aa724455d875b785425\transformed\savedstate-1.2.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\881ab2e20b252ab9209927f721b40a80\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\ab7ca749f4a9cc06eb414f390851afee\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5d9105c9426878cf94c21e9b97b1f7cf\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\11c099d03b2e113f2c356e14db6006a2\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\07ecbb36b5a1afa6bd6c74426fa30f8f\transformed\material-icons-extended-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\35832fc956e0814b0869eac93460cf20\transformed\material-icons-core-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.ui:ui-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\050478bdbfad7c90c715af5fa3804051\transformed\ui-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\1b2cbde83e7fa3aca81a4344957d3a05\transformed\activity-ktx-1.9.3\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f7f14dfeb4dbcdfdabd9c4b31bd67470\transformed\activity-1.9.3\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\8ada28e2915a43245cc4d273923fc7c7\transformed\autofill-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\fafal\.gradle\caches\8.9\transforms\579c65f90ca442480408c85cce530ab5\transformed\graphics-path-1.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\655a689f55136e587de5d45e51a78cd9\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\67d6e192b9cd995d9d95b57dd243155a\transformed\core-ktx-1.15.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\60aeb94e93f7cdff7e6717bf7c405e46\transformed\tracing-1.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.compose.runtime:runtime-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e6ba76fd34dc1698c47d22b801062c\transformed\runtime-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:2:1-7:12
+	package
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+	android:versionName
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+	android:versionCode
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+	xmlns:android
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:2:11-69
+application
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:4:5-25:19
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:4:5-25:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+	android:extractNativeLibs
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+	android:appComponentFactory
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:28:18-86
+	android:supportsRtl
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:9:9-35
+	android:label
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:7:9-41
+	android:roundIcon
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:8:9-54
+	android:icon
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:6:9-43
+	android:allowBackup
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:5:9-35
+	android:theme
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:10:9-44
+activity#com.qmmc.ptcare.MainActivity
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:16:9-24:20
+	android:windowSoftInputMode
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:19:13-55
+	android:exported
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:18:13-36
+	android:name
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:17:13-41
+intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:20:13-23:29
+action#android.intent.action.MAIN
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:21:17-69
+	android:name
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:21:25-66
+category#android.intent.category.LAUNCHER
+ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:22:17-77
+	android:name
+		ADDED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml:22:27-74
+uses-sdk
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\73d3a39f2ca5d83a93983b1c7f077360\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\73d3a39f2ca5d83a93983b1c7f077360\transformed\navigation-common-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\0daf156ef173497e8b88f2ee6a928349\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-runtime:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\0daf156ef173497e8b88f2ee6a928349\transformed\navigation-runtime-2.8.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\5e243fca022261068001ef14963cc091\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-common-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\5e243fca022261068001ef14963cc091\transformed\navigation-common-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\14e4f24b864070e64411ae610895b3e4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-runtime-ktx:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\14e4f24b864070e64411ae610895b3e4\transformed\navigation-runtime-ktx-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f05d6269b18abfbe483bfe773ac0357b\transformed\navigation-compose-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.navigation:navigation-compose:2.8.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f05d6269b18abfbe483bfe773ac0357b\transformed\navigation-compose-2.8.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\a8032090dd5fe55de9651ef9b9d16398\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.material3:material3-android:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\a8032090dd5fe55de9651ef9b9d16398\transformed\material3-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\723f5eed0bb36d3f94f51458d6033798\transformed\activity-compose-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-compose:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\723f5eed0bb36d3f94f51458d6033798\transformed\activity-compose-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\f59a84aa8513a8cd8d1f178db8af81b9\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\f59a84aa8513a8cd8d1f178db8af81b9\transformed\animation-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\7c694ef17a5d92c4f091dd9d6e38599e\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-ripple-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\7c694ef17a5d92c4f091dd9d6e38599e\transformed\material-ripple-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\747fc810866b4e65fba0298222da49d8\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.animation:animation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\747fc810866b4e65fba0298222da49d8\transformed\animation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\d8080e9789f9a81bd74b377fce488a3f\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-layout-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\d8080e9789f9a81bd74b377fce488a3f\transformed\foundation-layout-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\5ee52f8142c905e596d1e1e86751bd79\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.foundation:foundation-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\5ee52f8142c905e596d1e1e86751bd79\transformed\foundation-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\6877407a0c0bc4faa764239f9563e610\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-unit-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\6877407a0c0bc4faa764239f9563e610\transformed\ui-unit-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\1b79404073d7df12803e89d9aa768511\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-geometry-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\1b79404073d7df12803e89d9aa768511\transformed\ui-geometry-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\b8a8944af2f4211779fb5b0041611f0c\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-util-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\b8a8944af2f4211779fb5b0041611f0c\transformed\ui-util-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\70b194a52ff0f1fa92dd09ee94624237\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-tooling-preview-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\70b194a52ff0f1fa92dd09ee94624237\transformed\ui-tooling-preview-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\26c941ea3096a44fe514a7760e2942ee\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-graphics-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\26c941ea3096a44fe514a7760e2942ee\transformed\ui-graphics-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\9f6c1a56faa4a1e022da2cc95a8552d0\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-text-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\9f6c1a56faa4a1e022da2cc95a8552d0\transformed\ui-text-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:21:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\7ccb77c8f119aebe1f04d96f18fca63c\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\7ccb77c8f119aebe1f04d96f18fca63c\transformed\lifecycle-runtime-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\c1b11967d226ac135cd96883e148db1b\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate-ktx:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\c1b11967d226ac135cd96883e148db1b\transformed\savedstate-ktx-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\9153c4de24045aa724455d875b785425\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.1] C:\Users\fafal\.gradle\caches\8.9\transforms\9153c4de24045aa724455d875b785425\transformed\savedstate-1.2.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\881ab2e20b252ab9209927f721b40a80\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\881ab2e20b252ab9209927f721b40a80\transformed\lifecycle-viewmodel-ktx-2.8.7\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\ab7ca749f4a9cc06eb414f390851afee\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\ab7ca749f4a9cc06eb414f390851afee\transformed\lifecycle-viewmodel-savedstate-2.8.7\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5d9105c9426878cf94c21e9b97b1f7cf\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-runtime-ktx-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\5d9105c9426878cf94c21e9b97b1f7cf\transformed\lifecycle-runtime-ktx-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\11c099d03b2e113f2c356e14db6006a2\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose-android:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\11c099d03b2e113f2c356e14db6006a2\transformed\lifecycle-viewmodel-compose-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\07ecbb36b5a1afa6bd6c74426fa30f8f\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-extended-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\07ecbb36b5a1afa6bd6c74426fa30f8f\transformed\material-icons-extended-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\35832fc956e0814b0869eac93460cf20\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.material:material-icons-core-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\35832fc956e0814b0869eac93460cf20\transformed\material-icons-core-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\050478bdbfad7c90c715af5fa3804051\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.ui:ui-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\050478bdbfad7c90c715af5fa3804051\transformed\ui-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\1b2cbde83e7fa3aca81a4344957d3a05\transformed\activity-ktx-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity-ktx:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\1b2cbde83e7fa3aca81a4344957d3a05\transformed\activity-ktx-1.9.3\AndroidManifest.xml:5:5-44
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f7f14dfeb4dbcdfdabd9c4b31bd67470\transformed\activity-1.9.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.9.3] C:\Users\fafal\.gradle\caches\8.9\transforms\f7f14dfeb4dbcdfdabd9c4b31bd67470\transformed\activity-1.9.3\AndroidManifest.xml:20:5-44
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\8ada28e2915a43245cc4d273923fc7c7\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.autofill:autofill:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\8ada28e2915a43245cc4d273923fc7c7\transformed\autofill-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\fafal\.gradle\caches\8.9\transforms\579c65f90ca442480408c85cce530ab5\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.graphics:graphics-path:1.0.1] C:\Users\fafal\.gradle\caches\8.9\transforms\579c65f90ca442480408c85cce530ab5\transformed\graphics-path-1.0.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\655a689f55136e587de5d45e51a78cd9\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\655a689f55136e587de5d45e51a78cd9\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\67d6e192b9cd995d9d95b57dd243155a\transformed\core-ktx-1.15.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\67d6e192b9cd995d9d95b57dd243155a\transformed\core-ktx-1.15.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\60aeb94e93f7cdff7e6717bf7c405e46\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.tracing:tracing:1.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\60aeb94e93f7cdff7e6717bf7c405e46\transformed\tracing-1.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.compose.runtime:runtime-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e6ba76fd34dc1698c47d22b801062c\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e6ba76fd34dc1698c47d22b801062c\transformed\runtime-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.compose.runtime:runtime-saveable-android:1.7.5] C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release\AndroidManifest.xml:5:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.4.1] C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1\AndroidManifest.xml:5:5-44
+	android:targetSdkVersion
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+	android:minSdkVersion
+		INJECTED from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\src\main\AndroidManifest.xml
+provider#androidx.startup.InitializationProvider
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+	tools:node
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:28:13-31
+	android:authorities
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+	android:exported
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+meta-data#androidx.emoji2.text.EmojiCompatInitializer
+ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.emoji2:emoji2:1.3.0] C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+meta-data#androidx.lifecycle.ProcessLifecycleInitializer
+ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.lifecycle:lifecycle-process:2.8.7] C:\Users\fafal\.gradle\caches\8.9\transforms\2674f77496bf86898451e6e8f579ae13\transformed\lifecycle-process-2.8.7\AndroidManifest.xml:30:17-78
+permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+permission#com.qmmc.ptcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:22:5-24:47
+	android:protectionLevel
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:24:9-44
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:23:9-81
+uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+uses-permission#com.qmmc.ptcare.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:26:5-97
+	android:name
+		ADDED from [androidx.core:core:1.15.0] C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\AndroidManifest.xml:26:22-94
+meta-data#androidx.profileinstaller.ProfileInstallerInitializer
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+	android:value
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+receiver#androidx.profileinstaller.ProfileInstallReceiver
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+	android:enabled
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+	android:exported
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+	android:permission
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+	android:directBootAware
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+intent-filter#action:name:androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+action#androidx.profileinstaller.action.INSTALL_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+intent-filter#action:name:androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+action#androidx.profileinstaller.action.SKIP_FILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+intent-filter#action:name:androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+action#androidx.profileinstaller.action.SAVE_PROFILE
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+intent-filter#action:name:androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+action#androidx.profileinstaller.action.BENCHMARK_OPERATION
+ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+	android:name
+		ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92

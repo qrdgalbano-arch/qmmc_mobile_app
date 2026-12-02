@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
 import android.content.res.Configuration
 import androidx.compose.foundation.BorderStroke
@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -56,7 +56,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.qmmc.ptcare.model.BodyArea
 import com.qmmc.ptcare.model.ExerciseItem
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.theme.PtCareDimens
@@ -64,12 +63,6 @@ import com.qmmc.ptcare.ui.theme.PtCareTheme
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-/**
- * Active Exercise Session Screen.
- * Supports BOTH Landscape (Pages 7 & 8) and Portrait (Page 17) seamlessly (WCAG 2.2 SC 1.3.4).
- * Includes frontend rep/posture simulation controls so the full clinical flow can be tested
- * before backend pose-estimation is connected.
- */
 @Composable
 fun ActiveSessionScreen(
     exercise: ExerciseItem,
@@ -80,6 +73,7 @@ fun ActiveSessionScreen(
 ) {
     val colors = PtCareTheme.colors
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val overlayAlpha = 0.60f
 
     var elapsedSeconds by rememberSaveable { mutableIntStateOf(1) }
     var currentReps by rememberSaveable { mutableIntStateOf(0) }
@@ -108,330 +102,324 @@ fun ActiveSessionScreen(
         }
     }
 
-    if (isLandscape) {
-        // LANDSCAPE LAYOUT (Matches Pages 7 & 8)
-        Row(
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black),
+        contentAlignment = Alignment.Center
+    ) {
+        // Maximized 4:3 (landscape) or 3:4 (portrait) patient video feedback stage
+        Box(
             modifier = Modifier
-                .fillMaxSize()
-                .background(colors.background)
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(14.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
+                .then(
+                    if (isLandscape) {
+                        Modifier
+                            .fillMaxHeight()
+                            .aspectRatio(4f / 3f)
+                    } else {
+                        Modifier
+                            .fillMaxWidth()
+                            .aspectRatio(3f / 4f)
+                    }
+                )
+                .background(colors.background),
+            contentAlignment = Alignment.Center
         ) {
-            // Left Control Rail: Timer, Pause, I feel pain, End Session
-            Column(
+            Image(
+                painter = painterResource(id = exercise.thumbnailRes),
+                contentDescription = "${exercise.name} live guidance preview",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+
+        if (isLandscape) {
+            Row(
                 modifier = Modifier
-                    .width(172.dp)
-                    .fillMaxHeight(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.SpaceBetween
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(14.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                // Circular Timer
-                Box(
+                Column(
                     modifier = Modifier
-                        .size(88.dp)
-                        .clip(CircleShape)
-                        .background(colors.surfaceTile)
-                        .border(
-                            width = if (colors.isHighContrast) 2.dp else 1.dp,
-                            color = colors.border,
-                            shape = CircleShape
-                        )
-                        .semantics { contentDescription = "Elapsed time $formattedTime" },
-                    contentAlignment = Alignment.Center
+                        .width(172.dp)
+                        .fillMaxHeight(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(
-                        text = formattedTime,
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = colors.textPrimary
+                    Box(
+                        modifier = Modifier
+                            .size(88.dp)
+                            .clip(CircleShape)
+                            .background(colors.surfaceTile.copy(alpha = overlayAlpha))
+                            .border(
+                                width = if (colors.isHighContrast) 2.dp else 1.dp,
+                                color = colors.border,
+                                shape = CircleShape
+                            )
+                            .semantics { contentDescription = "Elapsed time $formattedTime" },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = formattedTime,
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                    }
+
+                    Surface(
+                        onClick = { isPaused = !isPaused },
+                        shape = RoundedCornerShape(PtCareDimens.ButtonCornerRadius),
+                        color = colors.surface.copy(alpha = overlayAlpha),
+                        border = BorderStroke(
+                            width = if (colors.isHighContrast) 2.dp else 1.5.dp,
+                            color = colors.borderStrong
+                        ),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = PtCareDimens.MinTouchTarget)
+                    ) {
+                        Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
+                            Icon(
+                                imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                                contentDescription = if (isPaused) "Resume exercise" else "Pause exercise",
+                                tint = colors.textPrimary,
+                                modifier = Modifier.size(30.dp)
+                            )
+                        }
+                    }
+
+                    PtCareActionButton(
+                        text = "I feel pain",
+                        onClick = {
+                            isPaused = true
+                            showPainDialog = true
+                        },
+                        containerColor = colors.painOrange.copy(alpha = overlayAlpha),
+                        contentColor = colors.onPainOrange,
+                        leadingIcon = Icons.Outlined.WarningAmber,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    PtCareActionButton(
+                        text = "End Session",
+                        onClick = {
+                            isPaused = true
+                            showEndConfirm = true
+                        },
+                        containerColor = colors.dangerRed.copy(alpha = overlayAlpha),
+                        contentColor = colors.onDangerRed,
+                        modifier = Modifier.fillMaxWidth()
                     )
                 }
 
-                // Pause / Resume Button
-                Surface(
-                    onClick = { isPaused = !isPaused },
-                    shape = RoundedCornerShape(PtCareDimens.ButtonCornerRadius),
-                    color = colors.surface,
-                    border = BorderStroke(
-                        width = if (colors.isHighContrast) 2.dp else 1.5.dp,
-                        color = colors.borderStrong
-                    ),
+                Column(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = PtCareDimens.MinTouchTarget)
+                        .weight(1f)
+                        .fillMaxHeight(),
+                    verticalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(8.dp)) {
-                        Icon(
-                            imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
-                            contentDescription = if (isPaused) "Resume exercise" else "Pause exercise",
-                            tint = colors.textPrimary,
-                            modifier = Modifier.size(30.dp)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        SegmentedRepBar(
+                            current = currentReps,
+                            total = targetReps,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            text = "$currentReps/$targetReps",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.ExtraBold,
+                            color = colors.repGreen,
+                            modifier = Modifier.semantics {
+                                liveRegion = LiveRegionMode.Polite
+                                contentDescription = "$currentReps of $targetReps repetitions completed, Set $activeSetNumber of ${exercise.sets}"
+                            }
+                        )
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        if (showPostureCue) {
+                            Surface(
+                                color = colors.feedbackYellowBg.copy(alpha = overlayAlpha),
+                                border = BorderStroke(2.dp, colors.borderStrong),
+                                shape = RoundedCornerShape(8.dp),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .align(Alignment.Center)
+                                    .semantics { liveRegion = LiveRegionMode.Polite }
+                            ) {
+                                Text(
+                                    text = exercise.postureCue,
+                                    style = MaterialTheme.typography.headlineMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = colors.feedbackYellowText,
+                                    textAlign = TextAlign.Center,
+                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                                )
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        PtCareActionButton(
+                            text = "+1 Rep (Simulate)",
+                            onClick = { incrementSimulatedRep() },
+                            containerColor = colors.primaryGreen.copy(alpha = overlayAlpha),
+                            contentColor = colors.onPrimaryGreen,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PtCareActionButton(
+                            text = if (showPostureCue) "Hide Cue" else "Show Cue",
+                            onClick = { showPostureCue = !showPostureCue },
+                            containerColor = colors.darkAction.copy(alpha = overlayAlpha),
+                            contentColor = colors.onDarkAction,
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
-
-                PtCareActionButton(
-                    text = "I feel pain",
-                    onClick = {
-                        isPaused = true
-                        showPainDialog = true
-                    },
-                    containerColor = colors.painOrange,
-                    contentColor = colors.onPainOrange,
-                    leadingIcon = Icons.Outlined.WarningAmber,
-                    modifier = Modifier.fillMaxWidth()
-                )
-
-                PtCareActionButton(
-                    text = "End Session",
-                    onClick = {
-                        isPaused = true
-                        showEndConfirm = true
-                    },
-                    containerColor = colors.dangerRed,
-                    contentColor = colors.onDangerRed,
-                    modifier = Modifier.fillMaxWidth()
-                )
             }
-
-            // Right Stage: Segmented Rep Progress + Pose Preview + Feedback Banner
+        } else {
             Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight(),
+                    .fillMaxSize()
+                    .statusBarsPadding()
+                    .navigationBarsPadding()
+                    .padding(PtCareDimens.ScreenHorizontalPadding),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                // Segmented green progress bar + "X/10" (Pages 7 & 8)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    SegmentedRepBar(
-                        current = currentReps,
-                        total = targetReps,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                        text = "$currentReps/$targetReps",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.ExtraBold,
-                        color = colors.repGreen,
-                        modifier = Modifier.semantics {
-                            liveRegion = LiveRegionMode.Polite
-                            contentDescription = "$currentReps of $targetReps repetitions completed, Set $activeSetNumber of ${exercise.sets}"
-                        }
-                    )
-                }
-
-                // Exercise Pose Preview + Posture Cue Banner (Page 8)
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(id = exercise.thumbnailRes),
-                        contentDescription = "${exercise.name} live guidance preview",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier.fillMaxSize()
-                    )
-
-                    if (showPostureCue) {
-                        Surface(
-                            color = colors.feedbackYellowBg,
-                            border = BorderStroke(2.dp, colors.borderStrong),
-                            shape = RoundedCornerShape(8.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .align(Alignment.Center)
-                                .semantics { liveRegion = LiveRegionMode.Polite }
-                        ) {
-                            Text(
-                                text = exercise.postureCue,
-                                style = MaterialTheme.typography.headlineMedium,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = colors.feedbackYellowText,
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)
+                    Surface(
+                        color = colors.surface.copy(alpha = overlayAlpha),
+                        shape = RoundedCornerShape(8.dp)
+                    ) {
+                        Text(
+                            text = "${exercise.name} · Set $activeSetNumber/${exercise.sets}",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
+                        )
+                    }
+                    Surface(
+                        onClick = { isPaused = !isPaused },
+                        shape = RoundedCornerShape(PtCareDimens.ButtonCornerRadius),
+                        color = colors.surfacePill.copy(alpha = overlayAlpha),
+                        border = BorderStroke(1.dp, colors.border),
+                        modifier = Modifier.size(PtCareDimens.MinTouchTarget)
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            Icon(
+                                imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
+                                contentDescription = if (isPaused) "Resume" else "Pause",
+                                tint = colors.textPrimary
                             )
                         }
                     }
                 }
 
-                // Frontend Simulation Bar (for testing without backend CV model)
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
                 ) {
-                    PtCareActionButton(
-                        text = "+1 Rep (Simulate)",
-                        onClick = { incrementSimulatedRep() },
-                        containerColor = colors.primaryGreen,
-                        contentColor = colors.onPrimaryGreen,
-                        modifier = Modifier.weight(1f)
-                    )
-                    PtCareActionButton(
-                        text = if (showPostureCue) "Hide Cue" else "Show Cue",
-                        onClick = { showPostureCue = !showPostureCue },
-                        containerColor = colors.darkAction,
-                        contentColor = colors.onDarkAction,
-                        modifier = Modifier.weight(1f)
-                    )
-                }
-            }
-        }
-    } else {
-        // PORTRAIT LAYOUT (Matches Page 17)
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(colors.background)
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(PtCareDimens.ScreenHorizontalPadding),
-            verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
-        ) {
-            // Set & Exercise header
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = "${exercise.name} · Set $activeSetNumber/${exercise.sets}",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary
-                )
-                Surface(
-                    onClick = { isPaused = !isPaused },
-                    shape = RoundedCornerShape(PtCareDimens.ButtonCornerRadius),
-                    color = colors.surfacePill,
-                    border = BorderStroke(1.dp, colors.border),
-                    modifier = Modifier.size(PtCareDimens.MinTouchTarget)
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        Icon(
-                            imageVector = if (isPaused) Icons.Outlined.PlayArrow else Icons.Outlined.Pause,
-                            contentDescription = if (isPaused) "Resume" else "Pause",
-                            tint = colors.textPrimary
-                        )
+                    if (showPostureCue) {
+                        Surface(
+                            color = colors.feedbackYellowBg.copy(alpha = overlayAlpha),
+                            border = BorderStroke(2.dp, colors.borderStrong),
+                            shape = RoundedCornerShape(8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .semantics { liveRegion = LiveRegionMode.Polite }
+                        ) {
+                            Text(
+                                text = exercise.postureCue,
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = colors.feedbackYellowText,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(10.dp)
+                            )
+                        }
                     }
-                }
-            }
 
-            // Camera / Pose Preview Area
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .clip(RoundedCornerShape(PtCareDimens.CardCornerRadius))
-                    .background(colors.surfaceTile)
-                    .border(
-                        width = if (colors.isHighContrast) 2.dp else 1.dp,
-                        color = colors.border,
-                        shape = RoundedCornerShape(PtCareDimens.CardCornerRadius)
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Image(
-                    painter = painterResource(id = exercise.thumbnailRes),
-                    contentDescription = "${exercise.name} camera guidance area",
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(16.dp)
-                )
+                    SegmentedRepBar(current = currentReps, total = targetReps, modifier = Modifier.fillMaxWidth())
 
-                if (showPostureCue) {
-                    Surface(
-                        color = colors.feedbackYellowBg,
-                        border = BorderStroke(2.dp, colors.borderStrong),
-                        shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier
-                            .align(Alignment.BottomCenter)
-                            .fillMaxWidth()
-                            .padding(12.dp)
-                            .semantics { liveRegion = LiveRegionMode.Polite }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
                     ) {
-                        Text(
-                            text = exercise.postureCue,
-                            style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold,
-                            color = colors.feedbackYellowText,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.padding(10.dp)
+                        SessionStatCard(
+                            label = "REPETITION",
+                            value = "$currentReps/$targetReps",
+                            alpha = overlayAlpha,
+                            modifier = Modifier.weight(1f)
+                        )
+                        SessionStatCard(
+                            label = "DURATION",
+                            value = formattedTime,
+                            alpha = overlayAlpha,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    PtCareActionButton(
+                        text = "+1 Rep (Simulate Pose Count)",
+                        onClick = { incrementSimulatedRep() },
+                        containerColor = colors.primaryGreen.copy(alpha = overlayAlpha),
+                        contentColor = colors.onPrimaryGreen,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
+                    ) {
+                        PtCareActionButton(
+                            text = "I feel pain",
+                            onClick = {
+                                isPaused = true
+                                showPainDialog = true
+                            },
+                            containerColor = colors.painOrange.copy(alpha = overlayAlpha),
+                            contentColor = colors.onPainOrange,
+                            leadingIcon = Icons.Outlined.WarningAmber,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PtCareActionButton(
+                            text = "End Session",
+                            onClick = {
+                                isPaused = true
+                                showEndConfirm = true
+                            },
+                            containerColor = colors.dangerRed.copy(alpha = overlayAlpha),
+                            contentColor = colors.onDangerRed,
+                            leadingIcon = Icons.Outlined.StopCircle,
+                            modifier = Modifier.weight(1f)
                         )
                     }
                 }
-            }
-
-            // Segmented Progress Bar
-            SegmentedRepBar(current = currentReps, total = targetReps, modifier = Modifier.fillMaxWidth())
-
-            // REPETITION & DURATION Stat Cards (Page 17)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
-            ) {
-                SessionStatCard(
-                    label = "REPETITION",
-                    value = "$currentReps/$targetReps",
-                    modifier = Modifier.weight(1f)
-                )
-                SessionStatCard(
-                    label = "DURATION",
-                    value = formattedTime,
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            // Frontend simulation button
-            PtCareActionButton(
-                text = "+1 Rep (Simulate Pose Count)",
-                onClick = { incrementSimulatedRep() },
-                containerColor = colors.primaryGreen,
-                contentColor = colors.onPrimaryGreen,
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            // I feel pain + End Session row (Page 17)
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
-            ) {
-                PtCareActionButton(
-                    text = "I feel pain",
-                    onClick = {
-                        isPaused = true
-                        showPainDialog = true
-                    },
-                    containerColor = colors.painOrange,
-                    contentColor = colors.onPainOrange,
-                    leadingIcon = Icons.Outlined.WarningAmber,
-                    modifier = Modifier.weight(1f)
-                )
-                PtCareActionButton(
-                    text = "End Session",
-                    onClick = {
-                        isPaused = true
-                        showEndConfirm = true
-                    },
-                    containerColor = colors.dangerRed,
-                    contentColor = colors.onDangerRed,
-                    leadingIcon = Icons.Outlined.StopCircle,
-                    modifier = Modifier.weight(1f)
-                )
             }
         }
     }
 
-    // Pain Scale (0–10) Safety Modal
     if (showPainDialog) {
         val score = painScaleValue.roundToInt()
         AlertDialog(
@@ -484,7 +472,6 @@ fun ActiveSessionScreen(
         )
     }
 
-    // End Session Confirmation Modal
     if (showEndConfirm) {
         AlertDialog(
             onDismissRequest = {
@@ -530,6 +517,7 @@ private fun SegmentedRepBar(
         modifier = modifier
             .height(28.dp)
             .clip(RoundedCornerShape(6.dp))
+            .background(colors.surface.copy(alpha = 0.60f))
             .border(2.dp, colors.borderStrong, RoundedCornerShape(6.dp))
             .padding(3.dp),
         horizontalArrangement = Arrangement.spacedBy(3.dp)
@@ -540,7 +528,10 @@ private fun SegmentedRepBar(
                     .weight(1f)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(2.dp))
-                    .background(if (i <= current) colors.repGreen else colors.surfaceCardLocked)
+                    .background(
+                        if (i <= current) colors.repGreen.copy(alpha = 0.85f)
+                        else colors.surfaceCardLocked.copy(alpha = 0.60f)
+                    )
             )
         }
     }
@@ -550,12 +541,13 @@ private fun SegmentedRepBar(
 private fun SessionStatCard(
     label: String,
     value: String,
+    alpha: Float,
     modifier: Modifier = Modifier
 ) {
     val colors = PtCareTheme.colors
     Surface(
         shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
-        color = colors.surfaceCardLocked,
+        color = colors.surfaceCardLocked.copy(alpha = alpha),
         border = BorderStroke(
             width = if (colors.isHighContrast) 2.dp else 1.dp,
             color = colors.border.copy(alpha = if (colors.isHighContrast) 1f else 0.45f)
