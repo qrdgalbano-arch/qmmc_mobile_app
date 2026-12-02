@@ -9,6 +9,11 @@ drawable img_slr_step2_lift
 drawable img_slr_step3_lower
 mipmap ic_launcher
 mipmap ic_launcher_round
+raw demo_ankle_pump_training
+raw demo_prone_leg_flexion
+raw demo_straight_leg_raising
+raw exercise_rep_score
+raw exercise_set_done
 string about_disclaimer
 string app_name
 style Theme.PTCare

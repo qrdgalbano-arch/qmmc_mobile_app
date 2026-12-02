@@ -1,4 +1,4 @@
-#Tue Dec 01 23:06:03 PST 2026
+#Wed Dec 02 23:20:51 PST 2026
 base.0=C\:\\Users\\fafal\\Documents\\qmmc_mobile_app\\PTCareAndroid\\app\\build\\intermediates\\dex\\release\\minifyReleaseWithR8\\classes.dex
 path.0=classes.dex
 renamed.0=classes.dex

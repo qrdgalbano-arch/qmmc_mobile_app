@@ -1,22 +1,11 @@
 ﻿package com.qmmc.ptcare.ui.screens
 
 import android.content.res.Configuration
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialogStroke
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -44,6 +33,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +49,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.qmmc.ptcare.model.DayPlan
+import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.components.PtCareTopBar
 import com.qmmc.ptcare.ui.theme.PtCareDimens
@@ -98,7 +92,7 @@ fun ExercisePlanScreen(
                     onDemoClick = { demoExerciseName = plan.exercises.first().name }
                 )
             }
-        }        }
+        }
     }
 
     if (demoExerciseName != null) {
@@ -169,7 +163,7 @@ private fun DayPlanCard(
                     val thumbRes = plan.exercises.first().thumbnailRes
                     Image(
                         painter = painterResource(id = thumbRes),
-                        contentDescription = null,
+                        contentDescription = "Tap to play full screen video demo",
                         contentScale = ContentScale.Fit,
                         alpha = if (plan.isUnlocked) 1f else 0.65f,
                         modifier = Modifier
@@ -273,4 +267,3 @@ private fun DayPlanCard(
         }
     }
 }
-

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.qmmc.ptcare.app-mergeReleaseResources-48:/values-v30/values-v30.xml",
+            "outputFile": "com.qmmc.ptcare.app-mergeReleaseResources-58:/values-v30/values-v30.xml",
             "map": [
                 {
                     "source": "C:\\Users\\fafal\\.gradle\\caches\\8.9\\transforms\\a8032090dd5fe55de9651ef9b9d16398\\transformed\\material3-release\\res\\values-v30\\values-v30.xml",

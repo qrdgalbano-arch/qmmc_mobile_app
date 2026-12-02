@@ -1,8 +1,52 @@
 # The proguard configuration file for the following section is C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+-keep class androidx.camera.core.impl.MetadataHolderService { <init>(); }
 -keep class androidx.core.app.CoreComponentFactory { <init>(); }
 -keep class androidx.profileinstaller.ProfileInstallReceiver { <init>(); }
 -keep class androidx.startup.InitializationProvider { <init>(); }
+-keep class com.google.android.datatransport.runtime.backends.TransportBackendDiscovery { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
 -keep class com.qmmc.ptcare.MainActivity { <init>(); }
+-keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ActionMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ExpandedMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ListMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarOverlayLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActivityChooserView$InnerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.AlertDialogLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ButtonBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.DialogTitle { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SearchView$SearchAutoComplete { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ViewStubCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
 
 # End of content from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
 # The proguard configuration file for the following section is C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.7.3
@@ -102,7 +146,89 @@
 -keepattributes *Annotation*
 -dontwarn kotlin.reflect.**
 
+# MediaPipe & R8 missing rules (v2.1.0)
+# Please add these rules to your existing keep rules in order to suppress warnings.
+# This is generated automatically by the Android Gradle plugin.
+-dontwarn javax.lang.model.SourceVersion
+-dontwarn javax.lang.model.element.Element
+-dontwarn javax.lang.model.element.ElementKind
+-dontwarn javax.lang.model.element.Modifier
+-dontwarn javax.lang.model.type.TypeMirror
+-dontwarn javax.lang.model.type.TypeVisitor
+-dontwarn javax.lang.model.util.SimpleTypeVisitor8
+-dontwarn javax.lang.model.**
+-dontwarn autovalue.shaded.**
+-keep class com.google.mediapipe.** { *; }
+# Please add these rules to your existing keep rules in order to suppress warnings.
+# This is generated automatically by the Android Gradle plugin.
+-dontwarn com.google.mediapipe.proto.CalculatorProfileProto$CalculatorProfile
+-dontwarn com.google.mediapipe.proto.GraphTemplateProto$CalculatorGraphTemplate
+-dontwarn com.google.mediapipe.**
+
 # End of content from C:\Users\fafal\Documents\qmmc_mobile_app\PTCareAndroid\app\proguard-rules.pro
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\bff804ce8e3704a188236654d225815f\transformed\camera-camera2-1.4.0\proguard.txt
+# Copyright (C) 2020 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# This is necessary for default initialization using Camera2Config
+-keep public class androidx.camera.camera2.Camera2Config$DefaultProvider { *; }
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\bff804ce8e3704a188236654d225815f\transformed\camera-camera2-1.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\b2e6827c8affb52764d7b3f9bb7a4ef0\transformed\camera-core-1.4.0\proguard.txt
+# Copyright (C) 2023 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Keeps the quirk classes to prevent them from being merged incorrectly. For more information,
+# please see b/278818703. Preserve Quirk subclasses and their names for correct name mapping in
+# QuirkSettings.
+-keep,allowshrinking class ** extends androidx.camera.core.impl.Quirk
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\b2e6827c8affb52764d7b3f9bb7a4ef0\transformed\camera-core-1.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\7a5c8d38e70d9da0b53bea5742b2fd30\transformed\appcompat-1.1.0\proguard.txt
+# Copyright (C) 2018 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Ensure that reflectively-loaded inflater is not obfuscated. This can be
+# removed when we stop supporting AAPT1 builds.
+-keepnames class androidx.appcompat.app.AppCompatViewInflater
+
+# aapt is not able to read app::actionViewClass and app:actionProviderClass to produce proguard
+# keep rules. Add a commonly used SearchView to the keep list until b/109831488 is resolved.
+-keep class androidx.appcompat.widget.SearchView { <init>(...); }
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\7a5c8d38e70d9da0b53bea5742b2fd30\transformed\appcompat-1.1.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\73d3a39f2ca5d83a93983b1c7f077360\transformed\navigation-common-2.8.3\proguard.txt
 # Copyright (C) 2019 The Android Open Source Project
 #
@@ -159,6 +285,16 @@
 }
 
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\7ccb77c8f119aebe1f04d96f18fca63c\transformed\lifecycle-runtime-compose-release\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\proguard.txt
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
+    <init>();
+}
+
+-keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
+    <init>(android.app.Application);
+}
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\9153c4de24045aa724455d875b785425\transformed\savedstate-1.2.1\proguard.txt
 # Copyright (C) 2019 The Android Open Source Project
 #
@@ -179,16 +315,6 @@
 }
 
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\9153c4de24045aa724455d875b785425\transformed\savedstate-1.2.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\proguard.txt
--keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
-    <init>();
-}
-
--keepclassmembers,allowobfuscation class * extends androidx.lifecycle.AndroidViewModel {
-    <init>(android.app.Application);
-}
-
-# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\5bbb7dd2bc6849ebca64bae3411cf19d\transformed\lifecycle-viewmodel-release\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\proguard.txt
 -keepattributes AnnotationDefault,
                 RuntimeVisibleAnnotations,
@@ -270,6 +396,28 @@
 }
 
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\579c65f90ca442480408c85cce530ab5\transformed\graphics-path-1.0.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\3b933dfc3c5c74668760630db72bf3a4\transformed\vectordrawable-animated-1.1.0\proguard.txt
+# Copyright (C) 2016 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# keep setters in VectorDrawables so that animations can still work.
+-keepclassmembers class androidx.vectordrawable.graphics.drawable.VectorDrawableCompat$* {
+   void set*(***);
+   *** get*();
+}
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\3b933dfc3c5c74668760630db72bf3a4\transformed\vectordrawable-animated-1.1.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\proguard.txt
 # Never inline methods, but allow shrinking and obfuscation.
 -keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {
@@ -289,28 +437,6 @@
 }
 
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\proguard.txt
-# It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
--keepnames class * extends androidx.startup.Initializer
-
-# These Proguard rules ensures that ComponentInitializers are are neither shrunk nor obfuscated,
-# and are a part of the primary dex file. This is because they are discovered and instantiated
-# during application startup.
--keep class * extends androidx.startup.Initializer {
-    # Keep the public no-argument constructor while allowing other methods to be optimized.
-    <init>();
-}
-
--assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
-
-# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\proguard.txt
--keep class * implements androidx.versionedparcelable.VersionedParcelable
--keep public class android.support.**Parcelizer { *; }
--keep public class androidx.**Parcelizer { *; }
--keep public class androidx.versionedparcelable.ParcelImpl
-
-# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\31e6ba76fd34dc1698c47d22b801062c\transformed\runtime-release\proguard.txt
 -assumenosideeffects public class androidx.compose.runtime.ComposerKt {
     void sourceInformation(androidx.compose.runtime.Composer,java.lang.String);
@@ -328,6 +454,74 @@
     void <clinit>();
 }
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\31e6ba76fd34dc1698c47d22b801062c\transformed\runtime-release\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\proguard.txt
+# It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
+-keepnames class * extends androidx.startup.Initializer
+
+# These Proguard rules ensures that ComponentInitializers are are neither shrunk nor obfuscated,
+# and are a part of the primary dex file. This is because they are discovered and instantiated
+# during application startup.
+-keep class * extends androidx.startup.Initializer {
+    # Keep the public no-argument constructor while allowing other methods to be optimized.
+    <init>();
+}
+
+-assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\65ebfc94c767dbd85e5c676754ddacc1\transformed\startup-runtime-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\ee761152ebab275407debce559765681\transformed\tasks-vision-0.10.14\proguard.txt
+# Additional flags to pass to Proguard when processing a binary that uses
+# MediaPipe.
+
+# Keep public members of our public interfaces. This also prevents the
+# obfuscation of the corresponding methods in classes implementing them,
+# such as implementations of PacketCallback#process.
+-keep public interface com.google.mediapipe.framework.* {
+  public *;
+}
+
+# This method is invoked by native code.
+-keep public class com.google.mediapipe.framework.Packet {
+  public static *** create(***);
+  public long getNativeHandle();
+  public void release();
+}
+
+# This method is invoked by native code.
+-keep public class com.google.mediapipe.framework.PacketCreator {
+  *** releaseWithSyncToken(...);
+}
+
+# This method is invoked by native code.
+-keep public class com.google.mediapipe.framework.MediaPipeException {
+  <init>(int, byte[]);
+}
+
+# Required to use PacketCreator#createProto
+-keep class com.google.mediapipe.framework.ProtoUtil$SerializedMessage { *; }
+
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\ee761152ebab275407debce559765681\transformed\tasks-vision-0.10.14\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\proguard.txt
+-keep class * implements androidx.versionedparcelable.VersionedParcelable
+-keep public class android.support.**Parcelizer { *; }
+-keep public class androidx.**Parcelizer { *; }
+-keep public class androidx.versionedparcelable.ParcelImpl
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\e6dec46b46021883300671ee97d05d1b\transformed\transport-backend-cct-3.1.0\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\e6dec46b46021883300671ee97d05d1b\transformed\transport-backend-cct-3.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\4354ef05f19ceb0e874f5a9468188f6b\transformed\transport-api-3.0.0\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\4354ef05f19ceb0e874f5a9468188f6b\transformed\transport-api-3.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\6b0d3e7a2022b2ee4f39e5c5aaab25d1\transformed\firebase-encoders-json-18.0.0\proguard.txt
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\6b0d3e7a2022b2ee4f39e5c5aaab25d1\transformed\firebase-encoders-json-18.0.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\5f9fc2662d7e763df7dbbed9089d6a96\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
 -keep,allowobfuscation @interface androidx.annotation.Keep
 -keep @androidx.annotation.Keep class * {*;}
@@ -402,6 +596,23 @@
  -keep, allowshrinking, allowoptimization, allowobfuscation, allowaccessmodification class <1>
 
 # End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\8e36c499ca0976179fb628ffeba9c7ec\transformed\rules\lib\META-INF\com.android.tools\r8\kotlinx-serialization-r8.pro
+# The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\743e24bace79a6f3933896de3679851a\transformed\rules\lib\META-INF\proguard\okhttp3.pro
+# JSR 305 annotations are for embedding nullability information.
+-dontwarn javax.annotation.**
+
+# A resource is loaded with a relative path so the package of this class must be preserved.
+-keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
+
+# Animal Sniffer compileOnly dependency to ensure APIs are compatible with older versions of Java.
+-dontwarn org.codehaus.mojo.animal_sniffer.*
+
+# OkHttp platform used only on JVM and when Conscrypt and other security providers are available.
+-dontwarn okhttp3.internal.platform.**
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+
+# End of content from C:\Users\fafal\.gradle\caches\8.9\transforms\743e24bace79a6f3933896de3679851a\transformed\rules\lib\META-INF\proguard\okhttp3.pro
 # The proguard configuration file for the following section is C:\Users\fafal\.gradle\caches\8.9\transforms\71e34641054853200bcfdaa512d3d17a\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
 # When editing this file, update the following files as well:
 # - META-INF/proguard/coroutines.pro

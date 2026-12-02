@@ -39,10 +39,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.qmmc.ptcare.model.ExerciseItem
+import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.components.PtCareTopBar
-import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
-import com.qmmc.ptcare.ui.components.PtCareTopBarPill
 import com.qmmc.ptcare.ui.theme.PtCareDimens
 import com.qmmc.ptcare.ui.theme.PtCareTheme
 
@@ -64,171 +63,169 @@ fun InstructionsScreen(
             .navigationBarsPadding()
     ) {
         PtCareTopBar(
-            title = if (showDemoModal) "Video Demo" else "Instructions",
+            title = "Instructions",
             showHomeButton = true,
             onHomeClick = onHomeClick,
             trailingActionLabel = "Back",
             onTrailingActionClick = {
-                when {
-                    showDemoModal -> showDemoModal = false
-                    showStepInstructions -> showStepInstructions = false
-                    else -> onBackClick()
+                if (showStepInstructions) {
+                    showStepInstructions = false
+                } else {
+                    onBackClick()
                 }
             }
         )
 
-        run {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+        ) {
             Column(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .fillMaxWidth()
+                    .background(colors.surfaceHero)
+                    .padding(vertical = 20.dp, horizontal = PtCareDimens.ScreenHorizontalPadding),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                Column(
+                Box(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .background(colors.surfaceHero)
-                        .padding(vertical = 20.dp, horizontal = PtCareDimens.ScreenHorizontalPadding),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(14.dp)
+                        .size(width = 190.dp, height = 140.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color.White)
+                        .padding(8.dp),
+                    contentAlignment = Alignment.Center
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(width = 190.dp, height = 140.dp)
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(Color.White)
-                            .padding(8.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(id = exercise.thumbnailRes),
-                            contentDescription = "${exercise.name} illustration",
-                            contentScale = ContentScale.Fit,
-                            modifier = Modifier.fillMaxSize()
-                        )
-                        Icon(
-                            imageVector = Icons.Outlined.OndemandVideo,
-                            contentDescription = null,
-                            tint = colors.textSecondary.copy(alpha = 0.65f),
-                            modifier = Modifier.size(32.dp)
-                        )
-                    }
-
-                    Text(
-                        text = exercise.name,
-                        style = MaterialTheme.typography.headlineMedium,
-                        color = colors.textOnDark,
-                        modifier = Modifier.semantics { heading() }
+                    Image(
+                        painter = painterResource(id = exercise.thumbnailRes),
+                        contentDescription = "${exercise.name} illustration",
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                    Icon(
+                        imageVector = Icons.Outlined.OndemandVideo,
+                        contentDescription = null,
+                        tint = colors.textSecondary.copy(alpha = 0.65f),
+                        modifier = Modifier.size(32.dp)
                     )
                 }
 
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(PtCareDimens.ScreenHorizontalPadding),
-                    verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
-                ) {
-                    if (!showStepInstructions) {
-                        InfoSummaryCard(
-                            label = "PRESCRIPTION",
-                            value = "${exercise.sets} Sets × ${exercise.repsPerSet} Reps"
-                        )
-                        InfoSummaryCard(
-                            label = "FREQUENCY",
-                            value = exercise.scheduleText
-                        )
-                    } else {
-                        Surface(
-                            shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
-                            color = colors.surfaceCardLocked,
-                            border = BorderStroke(
-                                width = if (colors.isHighContrast) 2.dp else 1.dp,
-                                color = colors.border
-                            ),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(16.dp)
-                            ) {
-                                Text(
-                                    text = "INSTRUCTIONS",
-                                    style = MaterialTheme.typography.titleMedium,
-                                    color = colors.textSecondary,
-                                    modifier = Modifier
-                                        .align(Alignment.CenterHorizontally)
-                                        .semantics { heading() }
-                                )
+                Text(
+                    text = exercise.name,
+                    style = MaterialTheme.typography.headlineMedium,
+                    color = colors.textOnDark,
+                    modifier = Modifier.semantics { heading() }
+                )
+            }
 
-                                exercise.steps.forEachIndexed { idx, step ->
-                                    Column(
-                                        verticalArrangement = Arrangement.spacedBy(8.dp)
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(PtCareDimens.ScreenHorizontalPadding),
+                verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
+            ) {
+                if (!showStepInstructions) {
+                    InfoSummaryCard(
+                        label = "PRESCRIPTION",
+                        value = "${exercise.sets} Sets × ${exercise.repsPerSet} Reps"
+                    )
+                    InfoSummaryCard(
+                        label = "FREQUENCY",
+                        value = exercise.scheduleText
+                    )
+                } else {
+                    Surface(
+                        shape = RoundedCornerShape(PtCareDimens.CardCornerRadius),
+                        color = colors.surfaceCardLocked,
+                        border = BorderStroke(
+                            width = if (colors.isHighContrast) 2.dp else 1.dp,
+                            color = colors.border
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(16.dp)
+                        ) {
+                            Text(
+                                text = "INSTRUCTIONS",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = colors.textSecondary,
+                                modifier = Modifier
+                                    .align(Alignment.CenterHorizontally)
+                                    .semantics { heading() }
+                            )
+
+                            exercise.steps.forEachIndexed { idx, step ->
+                                Column(
+                                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .clip(RoundedCornerShape(8.dp))
+                                            .background(Color.White)
+                                            .padding(8.dp),
+                                        contentAlignment = Alignment.Center
                                     ) {
-                                        Box(
+                                        Image(
+                                            painter = painterResource(id = step.imageRes),
+                                            contentDescription = "Step ${step.stepNumber}: ${step.title}",
+                                            contentScale = ContentScale.Fit,
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(8.dp))
-                                                .background(Color.White)
-                                                .padding(8.dp),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Image(
-                                                painter = painterResource(id = step.imageRes),
-                                                contentDescription = "Step ${step.stepNumber}: ${step.title}",
-                                                contentScale = ContentScale.Fit,
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .height(120.dp)
-                                            )
-                                        }
-                                        Text(
-                                            text = "${step.stepNumber}. ${step.instruction}",
-                                            style = MaterialTheme.typography.bodyLarge,
-                                            fontWeight = FontWeight.SemiBold,
-                                            color = colors.textPrimary
+                                                .height(120.dp)
                                         )
                                     }
-                                    if (idx < exercise.steps.lastIndex) {
-                                        HorizontalDivider(color = colors.border.copy(alpha = 0.4f))
-                                    }
+                                    Text(
+                                        text = "${step.stepNumber}. ${step.instruction}",
+                                        style = MaterialTheme.typography.bodyLarge,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.textPrimary
+                                    )
+                                }
+                                if (idx < exercise.steps.lastIndex) {
+                                    HorizontalDivider(color = colors.border.copy(alpha = 0.4f))
                                 }
                             }
                         }
                     }
+                }
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(4.dp))
 
-                    if (!showStepInstructions) {
-                        PtCareActionButton(
-                            text = "View Exercise Demo",
-                            onClick = { showDemoModal = true },
-                            containerColor = colors.darkAction,
-                            contentColor = colors.onDarkAction,
-                            modifier = Modifier.fillMaxWidth()
-                        )
-                    }
-
+                if (!showStepInstructions) {
                     PtCareActionButton(
-                        text = if (showStepInstructions) "Back to Prescription" else "Instructions",
-                        onClick = { showStepInstructions = !showStepInstructions },
-                        containerColor = if (showStepInstructions) colors.lockedBadgeBg else colors.darkAction,
+                        text = "View Exercise Demo",
+                        onClick = { showDemoModal = true },
+                        containerColor = colors.darkAction,
                         contentColor = colors.onDarkAction,
                         modifier = Modifier.fillMaxWidth()
                     )
-
-                    PtCareActionButton(
-                        text = "Start Session",
-                        onClick = onStartSession,
-                        containerColor = colors.primaryGreen,
-                        contentColor = colors.onPrimaryGreen,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Spacer(modifier = Modifier.height(12.dp))
                 }
+
+                PtCareActionButton(
+                    text = if (showStepInstructions) "Back to Prescription" else "Instructions",
+                    onClick = { showStepInstructions = !showStepInstructions },
+                    containerColor = if (showStepInstructions) colors.lockedBadgeBg else colors.darkAction,
+                    contentColor = colors.onDarkAction,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                PtCareActionButton(
+                    text = "Start Session",
+                    onClick = onStartSession,
+                    containerColor = colors.primaryGreen,
+                    contentColor = colors.onPrimaryGreen,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
             }
-        }        }
+        }
     }
 
     if (showDemoModal) {
@@ -271,4 +268,3 @@ private fun InfoSummaryCard(
         }
     }
 }
-

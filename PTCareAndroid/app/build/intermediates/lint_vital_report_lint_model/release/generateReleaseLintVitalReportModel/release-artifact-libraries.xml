@@ -104,6 +104,71 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.camera:camera-video:1.4.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\a563692daf09b4222d7158b8ed410d00\transformed\camera-video-1.4.0\jars\classes.jar"
+      resolved="androidx.camera:camera-video:1.4.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\a563692daf09b4222d7158b8ed410d00\transformed\camera-video-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.camera:camera-view:1.4.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\b80c962519f84048017a235d0c1e2023\transformed\camera-view-1.4.0\jars\classes.jar"
+      resolved="androidx.camera:camera-view:1.4.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\b80c962519f84048017a235d0c1e2023\transformed\camera-view-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.camera:camera-lifecycle:1.4.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\c4468f1757b269f988837d6cecf7f7f2\transformed\camera-lifecycle-1.4.0\jars\classes.jar"
+      resolved="androidx.camera:camera-lifecycle:1.4.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\c4468f1757b269f988837d6cecf7f7f2\transformed\camera-lifecycle-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.camera:camera-camera2:1.4.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\bff804ce8e3704a188236654d225815f\transformed\camera-camera2-1.4.0\jars\classes.jar"
+      resolved="androidx.camera:camera-camera2:1.4.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\bff804ce8e3704a188236654d225815f\transformed\camera-camera2-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.camera:camera-core:1.4.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\b2e6827c8affb52764d7b3f9bb7a4ef0\transformed\camera-core-1.4.0\jars\classes.jar"
+      resolved="androidx.camera:camera-core:1.4.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\b2e6827c8affb52764d7b3f9bb7a4ef0\transformed\camera-core-1.4.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.core:core:1.15.0@aar"
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\3aa214cd3ddf2cbb605871900820f3e8\transformed\core-1.15.0\jars\classes.jar"
       resolved="androidx.core:core:1.15.0"
@@ -325,10 +390,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.lifecycle:lifecycle-livedata-core:2.8.7@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7\jars\classes.jar"
-      resolved="androidx.lifecycle:lifecycle-livedata-core:2.8.7"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7"
+      name="androidx.lifecycle:lifecycle-runtime-android:2.8.7@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-runtime-android:2.8.7"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -342,10 +407,23 @@
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.lifecycle\lifecycle-common-jvm\2.8.7\7174a594afb73a9ad9ac9074ce78b94af3cc52a7\lifecycle-common-jvm-2.8.7.jar"
       resolved="androidx.lifecycle:lifecycle-common-jvm:2.8.7"/>
   <library
-      name="androidx.lifecycle:lifecycle-runtime-android:2.8.7@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release\jars\classes.jar"
-      resolved="androidx.lifecycle:lifecycle-runtime-android:2.8.7"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\f705d3ea2205461e882280d5b0bca3e6\transformed\lifecycle-runtime-release"
+      name="androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\a0d293e138d318eacb90f418af7e7ce4\transformed\lifecycle-livedata-core-ktx-2.8.7\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-livedata-core-ktx:2.8.7"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\a0d293e138d318eacb90f418af7e7ce4\transformed\lifecycle-livedata-core-ktx-2.8.7"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-livedata-core:2.8.7@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-livedata-core:2.8.7"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\00ed998be2958205fe81d19bad0565f8\transformed\lifecycle-livedata-core-2.8.7"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -372,6 +450,19 @@
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\881ab2e20b252ab9209927f721b40a80\transformed\lifecycle-viewmodel-ktx-2.8.7\jars\classes.jar"
       resolved="androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7"
       folder="C:\Users\fafal\.gradle\caches\8.9\transforms\881ab2e20b252ab9209927f721b40a80\transformed\lifecycle-viewmodel-ktx-2.8.7"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-livedata:2.8.7@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\0f02882c35a2f1818f3eb5ba90707f93\transformed\lifecycle-livedata-2.8.7\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-livedata:2.8.7"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\0f02882c35a2f1818f3eb5ba90707f93\transformed\lifecycle-livedata-2.8.7"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -433,10 +524,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\jars\classes.jar"
-      resolved="androidx.versionedparcelable:versionedparcelable:1.1.1"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1"
+      name="androidx.compose.runtime:runtime-saveable-android:1.7.5@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release\jars\classes.jar"
+      resolved="androidx.compose.runtime:runtime-saveable-android:1.7.5"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -459,10 +550,121 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.compose.runtime:runtime-saveable-android:1.7.5@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release\jars\classes.jar"
-      resolved="androidx.compose.runtime:runtime-saveable-android:1.7.5"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\31e9ffb9d3253d315199f771c41bf2bb\transformed\runtime-saveable-release"
+      name="androidx.annotation:annotation-experimental:1.4.1@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1\jars\classes.jar"
+      resolved="androidx.annotation:annotation-experimental:1.4.1"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.squareup.okhttp3:okhttp:4.12.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.squareup.okhttp3\okhttp\4.12.0\2f4525d4a200e97e1b87449c2cd9bd2e25b7e8cd\okhttp-4.12.0.jar"
+      resolved="com.squareup.okhttp3:okhttp:4.12.0"/>
+  <library
+      name="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-core-jvm\1.7.3\2b09627576f0989a436a00a4a54b55fa5026fb86\kotlinx-coroutines-core-jvm-1.7.3.jar"
+      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3"/>
+  <library
+      name="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-android\1.7.3\38d9cad3a0b03a10453b56577984bdeb48edeed5\kotlinx-coroutines-android-1.7.3.jar"
+      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"/>
+  <library
+      name="com.squareup.okio:okio-jvm:3.6.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.squareup.okio\okio-jvm\3.6.0\5600569133b7bdefe1daf9ec7f4abeb6d13e1786\okio-jvm-3.6.0.jar"
+      resolved="com.squareup.okio:okio-jvm:3.6.0"/>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk8\1.9.10\c7510d64a83411a649c76f2778304ddf71d7437b\kotlin-stdlib-jdk8-1.9.10.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.10"/>
+  <library
+      name="com.google.mediapipe:tasks-vision:0.10.14@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\ee761152ebab275407debce559765681\transformed\tasks-vision-0.10.14\jars\classes.jar"
+      resolved="com.google.mediapipe:tasks-vision:0.10.14"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\ee761152ebab275407debce559765681\transformed\tasks-vision-0.10.14"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1\jars\classes.jar"
+      resolved="androidx.versionedparcelable:versionedparcelable:1.1.1"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\fcf3af519d958f617d7ba606cce5d0d7\transformed\versionedparcelable-1.1.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.mediapipe:tasks-core:0.10.14@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\766a07fe644650439a74b5e501508998\transformed\tasks-core-0.10.14\jars\classes.jar"
+      resolved="com.google.mediapipe:tasks-core:0.10.14"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\766a07fe644650439a74b5e501508998\transformed\tasks-core-0.10.14"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-backend-cct:3.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\e6dec46b46021883300671ee97d05d1b\transformed\transport-backend-cct-3.1.0\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-backend-cct:3.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\e6dec46b46021883300671ee97d05d1b\transformed\transport-backend-cct-3.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-runtime:3.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\8b125c98bb8394f79a551ab0070cb1bc\transformed\transport-runtime-3.1.0\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-runtime:3.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\8b125c98bb8394f79a551ab0070cb1bc\transformed\transport-runtime-3.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-api:3.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\4354ef05f19ceb0e874f5a9468188f6b\transformed\transport-api-3.0.0\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-api:3.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\4354ef05f19ceb0e874f5a9468188f6b\transformed\transport-api-3.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.arch.core:core-runtime:2.2.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0\jars\classes.jar"
+      resolved="androidx.arch.core:core-runtime:2.2.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -498,6 +700,27 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="com.google.firebase:firebase-encoders-json:18.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\6b0d3e7a2022b2ee4f39e5c5aaab25d1\transformed\firebase-encoders-json-18.0.0\jars\classes.jar"
+      resolved="com.google.firebase:firebase-encoders-json:18.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\6b0d3e7a2022b2ee4f39e5c5aaab25d1\transformed\firebase-encoders-json-18.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-encoders-proto:16.0.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders-proto\16.0.0\a42d5fd83b96ae7b73a8617d29c94703e18c9992\firebase-encoders-proto-16.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders-proto:16.0.0"/>
+  <library
+      name="com.google.firebase:firebase-encoders:17.0.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders\17.0.0\26f52dc549c42575b155f8c720e84059ee600a85\firebase-encoders-17.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders:17.0.0"/>
+  <library
       name="androidx.arch.core:core-common:2.2.0@jar"
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.arch.core\core-common\2.2.0\5e1b8b81dfd5f52c56a8d53b18ca759c19a301f3\core-common-2.2.0.jar"
       resolved="androidx.arch.core:core-common:2.2.0"/>
@@ -510,10 +733,78 @@
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.annotation\annotation-jvm\1.8.1\b8a16fe526014b7941c1debaccaf9c5153692dbb\annotation-jvm-1.8.1.jar"
       resolved="androidx.annotation:annotation-jvm:1.8.1"/>
   <library
-      name="androidx.annotation:annotation-experimental:1.4.1@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1\jars\classes.jar"
-      resolved="androidx.annotation:annotation-experimental:1.4.1"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\170bbdf4ed078da9b582298dab9f0507\transformed\annotation-experimental-1.4.1"
+      name="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk7\1.9.10\bc5bfc2690338defd5195b05c57562f2194eeb10\kotlin-stdlib-jdk7-1.9.10.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.10"/>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib:2.0.21@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\2.0.21\618b539767b4899b4660a83006e052b63f1db551\kotlin-stdlib-2.0.21.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib:2.0.21"/>
+  <library
+      name="org.jetbrains:annotations:23.0.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains\annotations\23.0.0\8cc20c07506ec18e0834947b84a864bfc094484e\annotations-23.0.0.jar"
+      resolved="org.jetbrains:annotations:23.0.0"/>
+  <library
+      name="com.google.guava:guava:27.0.1-android@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.guava\guava\27.0.1-android\b7e1c37f66ef193796ccd7ea6e80c2b05426182d\guava-27.0.1-android.jar"
+      resolved="com.google.guava:guava:27.0.1-android"/>
+  <library
+      name="com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.guava\listenablefuture\9999.0-empty-to-avoid-conflict-with-guava\b421526c5f297295adef1c886e5246c39d4ac629\listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar"
+      resolved="com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava"/>
+  <library
+      name="com.google.auto.value:auto-value-annotations:1.8.1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.auto.value\auto-value-annotations\1.8.1\174878f9cc9cbacb8b464d774afb2ccf938f257b\auto-value-annotations-1.8.1.jar"
+      resolved="com.google.auto.value:auto-value-annotations:1.8.1"/>
+  <library
+      name="com.google.auto.value:auto-value:1.8.1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.auto.value\auto-value\1.8.1\aacb85fe6fd2a7e6619448efcde89360bda701e9\auto-value-1.8.1.jar"
+      resolved="com.google.auto.value:auto-value:1.8.1"/>
+  <library
+      name="com.google.guava:failureaccess:1.0.1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.guava\failureaccess\1.0.1\1dcf1de382a0bf95a3d8b0849546c88bac1292c9\failureaccess-1.0.1.jar"
+      resolved="com.google.guava:failureaccess:1.0.1"/>
+  <library
+      name="com.google.code.findbugs:jsr305:3.0.2@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.code.findbugs\jsr305\3.0.2\25ea2e8b0c338a877313bd4672d3fe056ea78f0d\jsr305-3.0.2.jar"
+      resolved="com.google.code.findbugs:jsr305:3.0.2"/>
+  <library
+      name="com.google.flogger:flogger-system-backend:0.6@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.flogger\flogger-system-backend\0.6\f0ccf8923c6c315f2f57b108bcc6e46ccd88777\flogger-system-backend-0.6.jar"
+      resolved="com.google.flogger:flogger-system-backend:0.6"/>
+  <library
+      name="com.google.flogger:flogger:0.6@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.flogger\flogger\0.6\155dc6e303a58f7bbff5d2cd1a259de86827f4fe\flogger-0.6.jar"
+      resolved="com.google.flogger:flogger:0.6"/>
+  <library
+      name="org.checkerframework:checker-compat-qual:2.5.3@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.checkerframework\checker-compat-qual\2.5.3\45f92d2e0676d05ae9297269b8268f93a875d4a\checker-compat-qual-2.5.3.jar"
+      resolved="org.checkerframework:checker-compat-qual:2.5.3"/>
+  <library
+      name="com.google.errorprone:error_prone_annotations:2.2.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.errorprone\error_prone_annotations\2.2.0\88e3c593e9b3586e1c6177f89267da6fc6986f0c\error_prone_annotations-2.2.0.jar"
+      resolved="com.google.errorprone:error_prone_annotations:2.2.0"/>
+  <library
+      name="com.google.j2objc:j2objc-annotations:1.1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.j2objc\j2objc-annotations\1.1\ed28ded51a8b1c6b112568def5f4b455e6809019\j2objc-annotations-1.1.jar"
+      resolved="com.google.j2objc:j2objc-annotations:1.1"/>
+  <library
+      name="org.codehaus.mojo:animal-sniffer-annotations:1.17@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.codehaus.mojo\animal-sniffer-annotations\1.17\f97ce6decaea32b36101e37979f8b647f00681fb\animal-sniffer-annotations-1.17.jar"
+      resolved="org.codehaus.mojo:animal-sniffer-annotations:1.17"/>
+  <library
+      name="com.google.protobuf:protobuf-javalite:4.26.1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.protobuf\protobuf-javalite\4.26.1\1b5e9b46148ff7866d0faf00b4dbcfc092c83a4e\protobuf-javalite-4.26.1.jar"
+      resolved="com.google.protobuf:protobuf-javalite:4.26.1"/>
+  <library
+      name="javax.inject:javax.inject:1@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\javax.inject\javax.inject\1\6975da39a7040257bd51d21a231b76c915872d38\javax.inject-1.jar"
+      resolved="javax.inject:javax.inject:1"/>
+  <library
+      name="androidx.appcompat:appcompat:1.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\7a5c8d38e70d9da0b53bea5742b2fd30\transformed\appcompat-1.1.0\jars\classes.jar"
+      resolved="androidx.appcompat:appcompat:1.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\7a5c8d38e70d9da0b53bea5742b2fd30\transformed\appcompat-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -523,29 +814,18 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-core-jvm\1.7.3\2b09627576f0989a436a00a4a54b55fa5026fb86\kotlinx-coroutines-core-jvm-1.7.3.jar"
-      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.7.3"/>
-  <library
-      name="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-android\1.7.3\38d9cad3a0b03a10453b56577984bdeb48edeed5\kotlinx-coroutines-android-1.7.3.jar"
-      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3"/>
-  <library
-      name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.20@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk8\1.8.20\73576ddf378c5b4f1f6b449fe6b119b8183fc078\kotlin-stdlib-jdk8-1.8.20.jar"
-      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.20"/>
-  <library
-      name="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.20@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk7\1.8.20\3aa51faf20aae8b31e1a4bc54f8370673d7b7df4\kotlin-stdlib-jdk7-1.8.20.jar"
-      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.20"/>
-  <library
-      name="org.jetbrains.kotlin:kotlin-stdlib:2.0.21@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\2.0.21\618b539767b4899b4660a83006e052b63f1db551\kotlin-stdlib-2.0.21.jar"
-      resolved="org.jetbrains.kotlin:kotlin-stdlib:2.0.21"/>
-  <library
-      name="org.jetbrains:annotations:23.0.0@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains\annotations\23.0.0\8cc20c07506ec18e0834947b84a864bfc094484e\annotations-23.0.0.jar"
-      resolved="org.jetbrains:annotations:23.0.0"/>
+      name="androidx.fragment:fragment:1.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\1044ea4890f4b81a929d4692d12857c2\transformed\fragment-1.1.0\jars\classes.jar"
+      resolved="androidx.fragment:fragment:1.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\1044ea4890f4b81a929d4692d12857c2\transformed\fragment-1.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
   <library
       name="androidx.emoji2:emoji2:1.3.0@aar"
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\jars\classes.jar;C:\Users\fafal\.gradle\caches\8.9\transforms\d8093c96e7c437c6a79b3847a814e341\transformed\emoji2-1.3.0\jars\libs\repackaged.jar"
@@ -577,6 +857,58 @@
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.lifecycle\lifecycle-common-java8\2.8.7\2ad14aed781c4a73ed4dbb421966d408a0a06686\lifecycle-common-java8-2.8.7.jar"
       resolved="androidx.lifecycle:lifecycle-common-java8:2.8.7"/>
   <library
+      name="androidx.loader:loader:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\6a4b465a0c18d7ab3cf64efa758a1bd5\transformed\loader-1.0.0\jars\classes.jar"
+      resolved="androidx.loader:loader:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\6a4b465a0c18d7ab3cf64efa758a1bd5\transformed\loader-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-viewmodel:2.8.7@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\4c8ffd2ee56432ec4eb76f9ac88983da\transformed\lifecycle-viewmodel-2.8.7\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-viewmodel:2.8.7"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\4c8ffd2ee56432ec4eb76f9ac88983da\transformed\lifecycle-viewmodel-2.8.7"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.appcompat:appcompat-resources:1.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\38d22116cb957e405d62d4f63ee29a21\transformed\appcompat-resources-1.1.0\jars\classes.jar"
+      resolved="androidx.appcompat:appcompat-resources:1.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\38d22116cb957e405d62d4f63ee29a21\transformed\appcompat-resources-1.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.drawerlayout:drawerlayout:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\b84652c0f940cabb693474a5351a75e7\transformed\drawerlayout-1.0.0\jars\classes.jar"
+      resolved="androidx.drawerlayout:drawerlayout:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\b84652c0f940cabb693474a5351a75e7\transformed\drawerlayout-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.autofill:autofill:1.0.0@aar"
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\8ada28e2915a43245cc4d273923fc7c7\transformed\autofill-1.0.0\jars\classes.jar"
       resolved="androidx.autofill:autofill:1.0.0"
@@ -603,6 +935,58 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="androidx.viewpager:viewpager:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\4d69126b9c6a78794aa1d77c861fd571\transformed\viewpager-1.0.0\jars\classes.jar"
+      resolved="androidx.viewpager:viewpager:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\4d69126b9c6a78794aa1d77c861fd571\transformed\viewpager-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.vectordrawable:vectordrawable-animated:1.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\3b933dfc3c5c74668760630db72bf3a4\transformed\vectordrawable-animated-1.1.0\jars\classes.jar"
+      resolved="androidx.vectordrawable:vectordrawable-animated:1.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\3b933dfc3c5c74668760630db72bf3a4\transformed\vectordrawable-animated-1.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.vectordrawable:vectordrawable:1.1.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\afbb54275a7a1598a62499bc5960e187\transformed\vectordrawable-1.1.0\jars\classes.jar"
+      resolved="androidx.vectordrawable:vectordrawable:1.1.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\afbb54275a7a1598a62499bc5960e187\transformed\vectordrawable-1.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.customview:customview:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\f79d2efc0cf8aa96d6bb0d8452ce7130\transformed\customview-1.0.0\jars\classes.jar"
+      resolved="androidx.customview:customview:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\f79d2efc0cf8aa96d6bb0d8452ce7130\transformed\customview-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.customview:customview-poolingcontainer:1.0.0@aar"
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\655a689f55136e587de5d45e51a78cd9\transformed\customview-poolingcontainer-1.0.0\jars\classes.jar"
       resolved="androidx.customview:customview-poolingcontainer:1.0.0"
@@ -616,18 +1000,9 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.interpolator:interpolator:1.0.0@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0\jars\classes.jar"
-      resolved="androidx.interpolator:interpolator:1.0.0"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
+      name="androidx.concurrent:concurrent-futures-ktx:1.1.0@jar"
+      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.concurrent\concurrent-futures-ktx\1.1.0\b4c245baf36d1a9e7defaf3be84f7a2ad4e1c797\concurrent-futures-ktx-1.1.0.jar"
+      resolved="androidx.concurrent:concurrent-futures-ktx:1.1.0"/>
   <library
       name="androidx.profileinstaller:profileinstaller:1.3.1@aar"
       jars="C:\Users\fafal\.gradle\caches\8.9\transforms\6bdb23be115e75c02a4a2a09c82ddc79\transformed\profileinstaller-1.3.1\jars\classes.jar"
@@ -668,10 +1043,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.arch.core:core-runtime:2.2.0@aar"
-      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0\jars\classes.jar"
-      resolved="androidx.arch.core:core-runtime:2.2.0"
-      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\4d7dbda564ee497767e30ce4ce121ea5\transformed\core-runtime-2.2.0"
+      name="androidx.tracing:tracing-ktx:1.2.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\0d1748bfe7d84dba40f754ba1cc2fe5b\transformed\tracing-ktx-1.2.0\jars\classes.jar"
+      resolved="androidx.tracing:tracing-ktx:1.2.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\0d1748bfe7d84dba40f754ba1cc2fe5b\transformed\tracing-ktx-1.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -685,6 +1060,45 @@
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.concurrent\concurrent-futures\1.1.0\50b7fb98350d5f42a4e49704b03278542293ba48\concurrent-futures-1.1.0.jar"
       resolved="androidx.concurrent:concurrent-futures:1.1.0"/>
   <library
+      name="androidx.exifinterface:exifinterface:1.3.2@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\c6f024912049ef89e643d98237c6979c\transformed\exifinterface-1.3.2\jars\classes.jar"
+      resolved="androidx.exifinterface:exifinterface:1.3.2"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\c6f024912049ef89e643d98237c6979c\transformed\exifinterface-1.3.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.interpolator:interpolator:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0\jars\classes.jar"
+      resolved="androidx.interpolator:interpolator:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\1b85871b7bb99c8b544d6f90cf61ecc1\transformed\interpolator-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.cursoradapter:cursoradapter:1.0.0@aar"
+      jars="C:\Users\fafal\.gradle\caches\8.9\transforms\5392770bdc29e17c8b3e01ce03113bfc\transformed\cursoradapter-1.0.0\jars\classes.jar"
+      resolved="androidx.cursoradapter:cursoradapter:1.0.0"
+      folder="C:\Users\fafal\.gradle\caches\8.9\transforms\5392770bdc29e17c8b3e01ce03113bfc\transformed\cursoradapter-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.collection:collection-ktx:1.4.4@jar"
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\androidx.collection\collection-ktx\1.4.4\2ad14aed781c4a73ed4dbb421966d408a0a06686\collection-ktx-1.4.4.jar"
       resolved="androidx.collection:collection-ktx:1.4.4"/>
@@ -692,8 +1106,4 @@
       name="org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.3@jar"
       jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-serialization-core-jvm\1.6.3\6b6c17d0312ba7192893adea9d52959941d0119b\kotlinx-serialization-core-jvm-1.6.3.jar"
       resolved="org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.6.3"/>
-  <library
-      name="com.google.guava:listenablefuture:1.0@jar"
-      jars="C:\Users\fafal\.gradle\caches\modules-2\files-2.1\com.google.guava\listenablefuture\1.0\c949a840a6acbc5268d088e47b04177bf90b3cad\listenablefuture-1.0.jar"
-      resolved="com.google.guava:listenablefuture:1.0"/>
 </libraries>
