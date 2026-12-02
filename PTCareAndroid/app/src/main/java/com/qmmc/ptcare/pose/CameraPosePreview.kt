@@ -5,6 +5,8 @@ import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
+import androidx.camera.video.Recorder
+import androidx.camera.video.VideoCapture
 import androidx.camera.view.PreviewView
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -20,7 +22,9 @@ import java.util.concurrent.Executors
 fun CameraPosePreview(
     modifier: Modifier = Modifier,
     useFrontCamera: Boolean = true,
-    onLandmarks: (Map<Int, LandmarkPoint>?) -> Unit
+    sessionRecorder: SessionVideoRecorder? = null,
+    onVideoCaptureReady: (VideoCapture<Recorder>) -> Unit = {},
+    onLandmarks: (Map<Int, LandmarkPoint>?) -> Unit = {}
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -76,7 +80,24 @@ fun CameraPosePreview(
                 }
 
                 cameraProvider.unbindAll()
-                cameraProvider.bindToLifecycle(lifecycleOwner, selector, preview, imageAnalysis)
+                if (sessionRecorder != null) {
+                    val videoCapture = sessionRecorder.buildVideoCapture()
+                    cameraProvider.bindToLifecycle(
+                        lifecycleOwner,
+                        selector,
+                        preview,
+                        imageAnalysis,
+                        videoCapture
+                    )
+                    onVideoCaptureReady(videoCapture)
+                } else {
+                    cameraProvider.bindToLifecycle(
+                        lifecycleOwner,
+                        selector,
+                        preview,
+                        imageAnalysis
+                    )
+                }
             }, ContextCompat.getMainExecutor(ctx))
 
             previewView

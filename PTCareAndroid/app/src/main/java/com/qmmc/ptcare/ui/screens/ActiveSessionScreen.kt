@@ -1,6 +1,12 @@
 ﻿package com.qmmc.ptcare.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.content.res.Configuration
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.video.Recorder
+import androidx.camera.video.VideoCapture
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -23,6 +29,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.FiberManualRecord
 import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.StopCircle
@@ -35,11 +42,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -48,6 +57,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -56,7 +66,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.qmmc.ptcare.model.ExerciseItem
+import com.qmmc.ptcare.pose.CameraAngleBubbleLevel
+import com.qmmc.ptcare.pose.CameraPosePreview
+import com.qmmc.ptcare.pose.SessionVideoRecorder
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.theme.PtCareDimens
 import com.qmmc.ptcare.ui.theme.PtCareTheme
@@ -71,9 +85,32 @@ fun ActiveSessionScreen(
     onReportPainAndExit: (painScore: Int) -> Unit,
     onEndSessionEarly: () -> Unit
 ) {
+    val context = LocalContext.current
     val colors = PtCareTheme.colors
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val overlayAlpha = 0.60f
+
+    var hasCameraPermission by remember {
+        mutableStateOf(
+            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                PackageManager.PERMISSION_GRANTED
+        )
+    }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { granted -> hasCameraPermission = granted }
+
+    LaunchedEffect(Unit) {
+        if (!hasCameraPermission) {
+            permissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    val sessionRecorder = remember { SessionVideoRecorder(context) }
+    var videoCapture by remember { mutableStateOf<VideoCapture<Recorder>?>(null) }
+    var isRecording by rememberSaveable { mutableStateOf(false) }
+    var isAngleCentered by remember { mutableStateOf(false) }
+    var showBubbleLevel by rememberSaveable { mutableStateOf(true) }
 
     var elapsedSeconds by rememberSaveable { mutableIntStateOf(1) }
     var currentReps by rememberSaveable { mutableIntStateOf(0) }
@@ -86,6 +123,10 @@ fun ActiveSessionScreen(
     val targetReps = exercise.repsPerSet
     val formattedTime = "%02d:%02d".format(elapsedSeconds / 60, elapsedSeconds % 60)
 
+    DisposableEffect(Unit) {
+        onDispose { sessionRecorder.stopRecording() }
+    }
+
     LaunchedEffect(isPaused) {
         while (!isPaused) {
             delay(1000L)
@@ -93,9 +134,27 @@ fun ActiveSessionScreen(
         }
     }
 
+    fun toggleRecording() {
+        val vc = videoCapture ?: return
+        if (isRecording) {
+            sessionRecorder.stopRecording()
+            isRecording = false
+        } else {
+            showBubbleLevel = false
+            isRecording = true
+            sessionRecorder.startRecording(
+                videoCapture = vc,
+                exerciseTag = exercise.name,
+                onSaved = { isRecording = false },
+                onError = { isRecording = false }
+            )
+        }
+    }
+
     fun incrementSimulatedRep() {
         val next = currentReps + 1
         if (next >= targetReps) {
+            sessionRecorder.stopRecording()
             onCompleteSet(targetReps, elapsedSeconds)
         } else {
             currentReps = next
@@ -108,7 +167,7 @@ fun ActiveSessionScreen(
             .background(Color.Black),
         contentAlignment = Alignment.Center
     ) {
-        // Maximized 4:3 (landscape) or 3:4 (portrait) patient video feedback stage
+        // Maximized 4:3 (landscape) or 3:4 (portrait) live camera stage
         Box(
             modifier = Modifier
                 .then(
@@ -125,12 +184,28 @@ fun ActiveSessionScreen(
                 .background(colors.background),
             contentAlignment = Alignment.Center
         ) {
-            Image(
-                painter = painterResource(id = exercise.thumbnailRes),
-                contentDescription = "${exercise.name} live guidance preview",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
+            if (hasCameraPermission) {
+                CameraPosePreview(
+                    modifier = Modifier.fillMaxSize(),
+                    useFrontCamera = true,
+                    sessionRecorder = sessionRecorder,
+                    onVideoCaptureReady = { videoCapture = it }
+                )
+            } else {
+                Image(
+                    painter = painterResource(id = exercise.thumbnailRes),
+                    contentDescription = "${exercise.name} live guidance preview",
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
+
+            if (showBubbleLevel) {
+                CameraAngleBubbleLevel(
+                    onLevelChanged = { centered -> isAngleCentered = centered },
+                    modifier = Modifier.align(Alignment.Center)
+                )
+            }
         }
 
         if (isLandscape) {
@@ -249,16 +324,15 @@ fun ActiveSessionScreen(
                             .weight(1f)
                             .fillMaxWidth()
                             .padding(vertical = 8.dp),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.BottomCenter
                     ) {
-                        if (showPostureCue) {
+                        if (showPostureCue && !showBubbleLevel) {
                             Surface(
                                 color = colors.feedbackYellowBg.copy(alpha = overlayAlpha),
                                 border = BorderStroke(2.dp, colors.borderStrong),
                                 shape = RoundedCornerShape(8.dp),
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .align(Alignment.Center)
                                     .semantics { liveRegion = LiveRegionMode.Polite }
                             ) {
                                 Text(
@@ -278,15 +352,23 @@ fun ActiveSessionScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         PtCareActionButton(
-                            text = "+1 Rep (Simulate)",
+                            text = if (isRecording) "Stop Rec" else if (isAngleCentered) "Record (Ready)" else "Record",
+                            onClick = { toggleRecording() },
+                            containerColor = (if (isRecording) colors.dangerRed else colors.primaryGreen).copy(alpha = overlayAlpha),
+                            contentColor = Color.White,
+                            leadingIcon = Icons.Outlined.FiberManualRecord,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PtCareActionButton(
+                            text = "+1 Rep",
                             onClick = { incrementSimulatedRep() },
                             containerColor = colors.primaryGreen.copy(alpha = overlayAlpha),
                             contentColor = colors.onPrimaryGreen,
                             modifier = Modifier.weight(1f)
                         )
                         PtCareActionButton(
-                            text = if (showPostureCue) "Hide Cue" else "Show Cue",
-                            onClick = { showPostureCue = !showPostureCue },
+                            text = if (showBubbleLevel) "Hide Level" else "Angle Level",
+                            onClick = { showBubbleLevel = !showBubbleLevel },
                             containerColor = colors.darkAction.copy(alpha = overlayAlpha),
                             contentColor = colors.onDarkAction,
                             modifier = Modifier.weight(1f)
@@ -340,7 +422,7 @@ fun ActiveSessionScreen(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
                 ) {
-                    if (showPostureCue) {
+                    if (showPostureCue && !showBubbleLevel) {
                         Surface(
                             color = colors.feedbackYellowBg.copy(alpha = overlayAlpha),
                             border = BorderStroke(2.dp, colors.borderStrong),
@@ -376,6 +458,27 @@ fun ActiveSessionScreen(
                             label = "DURATION",
                             value = formattedTime,
                             alpha = overlayAlpha,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(PtCareDimens.ItemSpacing)
+                    ) {
+                        PtCareActionButton(
+                            text = if (isRecording) "Stop Rec" else if (isAngleCentered) "Record (Ready)" else "Record",
+                            onClick = { toggleRecording() },
+                            containerColor = (if (isRecording) colors.dangerRed else colors.primaryGreen).copy(alpha = overlayAlpha),
+                            contentColor = Color.White,
+                            leadingIcon = Icons.Outlined.FiberManualRecord,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PtCareActionButton(
+                            text = if (showBubbleLevel) "Hide Level" else "Angle Level",
+                            onClick = { showBubbleLevel = !showBubbleLevel },
+                            containerColor = colors.darkAction.copy(alpha = overlayAlpha),
+                            contentColor = colors.onDarkAction,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -451,6 +554,7 @@ fun ActiveSessionScreen(
                 TextButton(
                     onClick = {
                         showPainDialog = false
+                        sessionRecorder.stopRecording()
                         onReportPainAndExit(score)
                     },
                     modifier = Modifier.heightIn(min = PtCareDimens.MinTouchTarget)
@@ -484,6 +588,7 @@ fun ActiveSessionScreen(
                 TextButton(
                     onClick = {
                         showEndConfirm = false
+                        sessionRecorder.stopRecording()
                         onEndSessionEarly()
                     },
                     modifier = Modifier.heightIn(min = PtCareDimens.MinTouchTarget)
