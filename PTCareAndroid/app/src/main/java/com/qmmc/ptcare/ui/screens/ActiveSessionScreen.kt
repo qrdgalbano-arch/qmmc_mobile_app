@@ -71,6 +71,7 @@ import com.qmmc.ptcare.model.ExerciseItem
 import com.qmmc.ptcare.pose.CameraAngleBubbleLevel
 import com.qmmc.ptcare.pose.CameraPosePreview
 import com.qmmc.ptcare.pose.SessionVideoRecorder
+import com.qmmc.ptcare.ui.components.ExerciseSfxPlayer
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.theme.PtCareDimens
 import com.qmmc.ptcare.ui.theme.PtCareTheme
@@ -107,6 +108,7 @@ fun ActiveSessionScreen(
     }
 
     val sessionRecorder = remember { SessionVideoRecorder(context) }
+    val sfxPlayer = remember { ExerciseSfxPlayer(context) }
     var videoCapture by remember { mutableStateOf<VideoCapture<Recorder>?>(null) }
     var isRecording by rememberSaveable { mutableStateOf(false) }
     var isAngleCentered by remember { mutableStateOf(false) }
@@ -124,7 +126,10 @@ fun ActiveSessionScreen(
     val formattedTime = "%02d:%02d".format(elapsedSeconds / 60, elapsedSeconds % 60)
 
     DisposableEffect(Unit) {
-        onDispose { sessionRecorder.stopRecording() }
+        onDispose {
+            sessionRecorder.stopRecording()
+            sfxPlayer.release()
+        }
     }
 
     LaunchedEffect(isPaused) {
@@ -154,9 +159,11 @@ fun ActiveSessionScreen(
     fun incrementSimulatedRep() {
         val next = currentReps + 1
         if (next >= targetReps) {
+            sfxPlayer.playSetDone()
             sessionRecorder.stopRecording()
             onCompleteSet(targetReps, elapsedSeconds)
         } else {
+            sfxPlayer.playRepScore()
             currentReps = next
         }
     }
@@ -677,3 +684,4 @@ private fun SessionStatCard(
         }
     }
 }
+

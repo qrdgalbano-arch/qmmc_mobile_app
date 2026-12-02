@@ -1,10 +1,22 @@
 ﻿package com.qmmc.ptcare.ui.screens
 
 import android.content.res.Configuration
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialogStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +69,7 @@ fun ExercisePlanScreen(
     onSelectDay: (String) -> Unit
 ) {
     val colors = PtCareTheme.colors
+    var demoExerciseName by rememberSaveable { mutableStateOf<String?>(null) }
 
     Column(
         modifier = Modifier
@@ -81,17 +94,26 @@ fun ExercisePlanScreen(
             items(dayPlans, key = { it.id }) { plan ->
                 DayPlanCard(
                     plan = plan,
-                    onViewClick = { onSelectDay(plan.id) }
+                    onViewClick = { onSelectDay(plan.id) },
+                    onDemoClick = { demoExerciseName = plan.exercises.first().name }
                 )
             }
-        }
+        }        }
+    }
+
+    if (demoExerciseName != null) {
+        FullScreenVideoDemoDialog(
+            exerciseName = demoExerciseName!!,
+            onDismiss = { demoExerciseName = null }
+        )
     }
 }
 
 @Composable
 private fun DayPlanCard(
     plan: DayPlan,
-    onViewClick: () -> Unit
+    onViewClick: () -> Unit,
+    onDemoClick: () -> Unit
 ) {
     val colors = PtCareTheme.colors
     val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -134,6 +156,7 @@ private fun DayPlanCard(
                     )
                     .clip(RoundedCornerShape(10.dp))
                     .background(frameColor)
+                    .clickable { onDemoClick() }
                     .padding(6.dp)
             ) {
                 Box(
@@ -250,3 +273,4 @@ private fun DayPlanCard(
         }
     }
 }
+

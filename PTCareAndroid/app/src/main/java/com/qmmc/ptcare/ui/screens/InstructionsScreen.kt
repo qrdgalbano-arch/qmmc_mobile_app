@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.qmmc.ptcare.model.ExerciseItem
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.components.PtCareTopBar
+import com.qmmc.ptcare.ui.components.FullScreenVideoDemoDialog
 import com.qmmc.ptcare.ui.components.PtCareTopBarPill
 import com.qmmc.ptcare.ui.theme.PtCareDimens
 import com.qmmc.ptcare.ui.theme.PtCareTheme
@@ -76,54 +77,7 @@ fun InstructionsScreen(
             }
         )
 
-        if (showDemoModal) {
-            // Video demonstration only (no step-by-step modular text)
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(colors.surfaceHero)
-                    .padding(PtCareDimens.ScreenHorizontalPadding),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f)
-                        .padding(vertical = 16.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color.White),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Image(
-                        painter = painterResource(id = exercise.thumbnailRes),
-                        contentDescription = "${exercise.name} video demonstration",
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(16.dp)
-                    )
-                    Icon(
-                        imageVector = Icons.Outlined.OndemandVideo,
-                        contentDescription = null,
-                        tint = colors.textSecondary.copy(alpha = 0.65f),
-                        modifier = Modifier.size(64.dp)
-                    )
-                }
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 16.dp),
-                    contentAlignment = Alignment.CenterEnd
-                ) {
-                    PtCareTopBarPill(
-                        text = "Close Demo",
-                        onClick = { showDemoModal = false }
-                    )
-                }
-            }
-        } else {
+        run {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -274,7 +228,14 @@ fun InstructionsScreen(
                     Spacer(modifier = Modifier.height(12.dp))
                 }
             }
-        }
+        }        }
+    }
+
+    if (showDemoModal) {
+        FullScreenVideoDemoDialog(
+            exerciseName = exercise.name,
+            onDismiss = { showDemoModal = false }
+        )
     }
 }
 
@@ -310,3 +271,4 @@ private fun InfoSummaryCard(
         }
     }
 }
+
