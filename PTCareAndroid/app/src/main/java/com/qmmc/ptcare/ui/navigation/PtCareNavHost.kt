@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.ui.navigation
+﻿package com.qmmc.ptcare.ui.navigation
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -276,3 +276,4 @@ fun PtCareApp(
         }
     }
 }
+

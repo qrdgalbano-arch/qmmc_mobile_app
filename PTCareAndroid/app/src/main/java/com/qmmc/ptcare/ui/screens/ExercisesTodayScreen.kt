@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.ui.screens
+﻿package com.qmmc.ptcare.ui.screens
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -41,6 +41,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.qmmc.ptcare.model.DayPlan
 import com.qmmc.ptcare.model.ExerciseItem
+import com.qmmc.ptcare.ui.components.LoopingExerciseVideoThumbnail
 import com.qmmc.ptcare.ui.components.PtCareActionButton
 import com.qmmc.ptcare.ui.components.PtCareTopBar
 import com.qmmc.ptcare.ui.theme.PtCareDimens
@@ -78,7 +79,7 @@ fun ExercisesTodayScreen(
             item {
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Text(
-                        text = "${dayPlan.dayLabel} · ${dayPlan.dateLabel}",
+                        text = "${dayPlan.dayLabel} Â· ${dayPlan.dateLabel}",
                         style = MaterialTheme.typography.labelMedium,
                         color = colors.textSecondary
                     )
@@ -249,3 +250,4 @@ private fun LabeledDetailRow(
         color = textColor
     )
 }
+

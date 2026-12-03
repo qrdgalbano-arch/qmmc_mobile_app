@@ -27,15 +27,12 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
-/**
- * Live 2-axis bubble level for consistent camera angling (upright pitch & level roll).
- * Centers within +/- toleranceDegrees (default 5 degrees).
- */
 @Composable
 fun CameraAngleBubbleLevel(
     modifier: Modifier = Modifier,
@@ -57,9 +54,7 @@ fun CameraAngleBubbleLevel(
                 val gy = event.values[1]
                 val gz = event.values[2]
 
-                // Roll: left/right tilt from upright (0 deg = level)
                 val roll = Math.toDegrees(atan2(gx.toDouble(), gy.toDouble())).toFloat()
-                // Pitch error: forward/backward tilt away from vertical upright (0 deg = vertical)
                 val pitchErr = Math.toDegrees(
                     atan2(gz.toDouble(), sqrt((gx * gx + gy * gy).toDouble()))
                 ).toFloat()
@@ -88,67 +83,41 @@ fun CameraAngleBubbleLevel(
 
     Column(
         modifier = modifier
-            .background(Color.Black.copy(alpha = 0.60f), RoundedCornerShape(16.dp))
-            .padding(14.dp),
+            .background(Color.Black.copy(alpha = 0.65f), RoundedCornerShape(24.dp))
+            .padding(22.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        Canvas(modifier = Modifier.size(132.dp)) {
+        Canvas(modifier = Modifier.size(260.dp)) {
             val center = Offset(size.width / 2f, size.height / 2f)
-            val outerRadius = size.minDimension / 2f - 6f
-            val targetRadius = outerRadius * (toleranceDegrees / 30f).coerceIn(0.15f, 0.35f)
+            val outerRadius = size.minDimension / 2f - 10f
+            val targetRadius = outerRadius * (toleranceDegrees / 30f).coerceIn(0.18f, 0.35f)
 
-            // Outer ring & crosshair
-            drawCircle(
-                color = Color.White.copy(alpha = 0.85f),
-                radius = outerRadius,
-                center = center,
-                style = Stroke(width = 3f)
-            )
-            drawLine(
-                color = Color.White.copy(alpha = 0.45f),
-                start = Offset(center.x - outerRadius, center.y),
-                end = Offset(center.x + outerRadius, center.y),
-                strokeWidth = 2f
-            )
-            drawLine(
-                color = Color.White.copy(alpha = 0.45f),
-                start = Offset(center.x, center.y - outerRadius),
-                end = Offset(center.x, center.y + outerRadius),
-                strokeWidth = 2f
-            )
+            drawCircle(color = Color.White.copy(alpha = 0.90f), radius = outerRadius, center = center, style = Stroke(width = 6f))
+            drawLine(color = Color.White.copy(alpha = 0.50f), start = Offset(center.x - outerRadius, center.y), end = Offset(center.x + outerRadius, center.y), strokeWidth = 3f)
+            drawLine(color = Color.White.copy(alpha = 0.50f), start = Offset(center.x, center.y - outerRadius), end = Offset(center.x, center.y + outerRadius), strokeWidth = 3f)
+            drawCircle(color = statusColor, radius = targetRadius, center = center, style = Stroke(width = 7f))
 
-            // Center target ring
-            drawCircle(
-                color = statusColor,
-                radius = targetRadius,
-                center = center,
-                style = Stroke(width = 3.5f)
-            )
-
-            // Moving bubble (clamped inside outer ring)
             val normX = (rollDeg / 30f).coerceIn(-1f, 1f)
             val normY = (pitchErrorDeg / 30f).coerceIn(-1f, 1f)
             val bubbleOffset = Offset(
-                x = center.x + normX * (outerRadius - 14f),
-                y = center.y + normY * (outerRadius - 14f)
+                x = center.x + normX * (outerRadius - 28f),
+                y = center.y + normY * (outerRadius - 28f)
             )
-            drawCircle(
-                color = statusColor.copy(alpha = 0.9f),
-                radius = 12f,
-                center = bubbleOffset
-            )
+            drawCircle(color = statusColor.copy(alpha = 0.95f), radius = 26f, center = bubbleOffset)
         }
 
         Text(
-            text = if (isCentered) "Camera Angle Centered" else "Center Bubble to Align Phone",
-            style = MaterialTheme.typography.labelLarge,
-            fontWeight = FontWeight.Bold,
-            color = statusColor
+            text = if (isCentered) "CAMERA ALIGNED" else "CENTER BUBBLE TO ALIGN",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.ExtraBold,
+            color = statusColor,
+            textAlign = TextAlign.Center
         )
         Text(
-            text = "Tilt: ${"%.1f".format(pitchErrorDeg)}°  |  Roll: ${"%.1f".format(rollDeg)}°",
-            style = MaterialTheme.typography.labelMedium,
+            text = "Tilt: ${"%.1f".format(pitchErrorDeg)}°   |   Roll: ${"%.1f".format(rollDeg)}°",
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.Bold,
             color = Color.White
         )
     }

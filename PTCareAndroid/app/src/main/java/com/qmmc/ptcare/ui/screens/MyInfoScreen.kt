@@ -57,6 +57,7 @@ fun MyInfoScreen(
 ) {
     val colors = PtCareTheme.colors
     var showDiagnosisDialog by rememberSaveable { mutableStateOf(false) }
+    var showRecommendationDialog by rememberSaveable { mutableStateOf(false) }
     var showContactDialog by rememberSaveable { mutableStateOf(false) }
     var enlargedAvatarLabel by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -200,6 +201,28 @@ fun MyInfoScreen(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
+                            text = "PT Recommendation",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                            modifier = Modifier.weight(1f)
+                        )
+                        PtCareActionButton(
+                            text = "View Advice",
+                            onClick = { showRecommendationDialog = true },
+                            containerColor = colors.darkAction,
+                            contentColor = colors.onDarkAction
+                        )
+                    }
+
+                    HorizontalDivider(color = colors.divider)
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
                             text = "Contact Information",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
@@ -221,16 +244,12 @@ fun MyInfoScreen(
         }
     }
 
-    // Issue 5: Full-screen PT Diagnosis with Close button at the upper right
     if (showDiagnosisDialog) {
         Dialog(
             onDismissRequest = { showDiagnosisDialog = false },
             properties = DialogProperties(usePlatformDefaultWidth = false)
         ) {
-            Surface(
-                modifier = Modifier.fillMaxSize(),
-                color = colors.background
-            ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = colors.background) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -250,14 +269,9 @@ fun MyInfoScreen(
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary
                         )
-                        PtCareTopBarPill(
-                            text = "Close",
-                            onClick = { showDiagnosisDialog = false }
-                        )
+                        PtCareTopBarPill(text = "Close", onClick = { showDiagnosisDialog = false })
                     }
-
                     HorizontalDivider(color = colors.divider)
-
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
@@ -265,6 +279,11 @@ fun MyInfoScreen(
                             .padding(24.dp),
                         verticalArrangement = Arrangement.spacedBy(18.dp)
                     ) {
+                        Text(
+                            text = "Official Diagnosis",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = colors.textSecondary
+                        )
                         Text(
                             text = patient.diagnosisTitle,
                             style = MaterialTheme.typography.headlineSmall,
@@ -283,7 +302,59 @@ fun MyInfoScreen(
         }
     }
 
-    // Issue 6: Larger Contact Information prompt for elderly readability
+    if (showRecommendationDialog) {
+        Dialog(
+            onDismissRequest = { showRecommendationDialog = false },
+            properties = DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(modifier = Modifier.fillMaxSize(), color = colors.background) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .statusBarsPadding()
+                        .navigationBarsPadding()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = PtCareDimens.ScreenHorizontalPadding, vertical = 14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "PT Recommendation",
+                            style = MaterialTheme.typography.headlineMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        PtCareTopBarPill(text = "Close", onClick = { showRecommendationDialog = false })
+                    }
+                    HorizontalDivider(color = colors.divider)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp)
+                    ) {
+                        Text(
+                            text = "Advice from ${patient.attendingTherapist}",
+                            style = MaterialTheme.typography.headlineSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary
+                        )
+                        Text(
+                            text = patient.ptRecommendation,
+                            style = MaterialTheme.typography.titleLarge,
+                            lineHeight = 32.sp,
+                            color = colors.textPrimary
+                        )
+                    }
+                }
+            }
+        }
+    }
+
     if (showContactDialog) {
         Dialog(
             onDismissRequest = { showContactDialog = false },
@@ -338,7 +409,6 @@ fun MyInfoScreen(
         }
     }
 
-    // Issue 7: Enlarged profile picture overlay
     if (enlargedAvatarLabel != null) {
         Dialog(
             onDismissRequest = { enlargedAvatarLabel = null },
@@ -378,10 +448,7 @@ fun MyInfoScreen(
                         color = Color.White,
                         textAlign = TextAlign.Center
                     )
-                    PtCareTopBarPill(
-                        text = "Close",
-                        onClick = { enlargedAvatarLabel = null }
-                    )
+                    PtCareTopBarPill(text = "Close", onClick = { enlargedAvatarLabel = null })
                 }
             }
         }

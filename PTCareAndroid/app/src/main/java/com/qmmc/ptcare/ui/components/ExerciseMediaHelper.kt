@@ -2,7 +2,7 @@
 
 import android.content.Context
 import android.media.AudioAttributes
-import android.media.SoundPool
+import android.media.MediaPlayer
 import android.net.Uri
 import android.widget.VideoView
 import androidx.annotation.RawRes
@@ -22,30 +22,36 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.qmmc.ptcare.R
 
-class ExerciseSfxPlayer(context: Context) {
-    private val soundPool: SoundPool = SoundPool.Builder()
-        .setMaxStreams(2)
-        .setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-                .build()
-        )
-        .build()
+class ExerciseSfxPlayer(private val context: Context) {
+    private var activePlayer: MediaPlayer? = null
 
-    private val repScoreSoundId: Int = soundPool.load(context, R.raw.exercise_rep_score, 1)
-    private val setDoneSoundId: Int = soundPool.load(context, R.raw.exercise_set_done, 1)
-
-    fun playRepScore() {
-        soundPool.play(repScoreSoundId, 1f, 1f, 1, 0, 1f)
+    private fun playRaw(@RawRes resId: Int) {
+        runCatching {
+            activePlayer?.release()
+            val player = MediaPlayer.create(context, resId) ?: return
+            player.setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            player.setVolume(1f, 1f)
+            player.setOnCompletionListener { mp ->
+                mp.release()
+                if (activePlayer === mp) activePlayer = null
+            }
+            activePlayer = player
+            player.start()
+        }
     }
 
-    fun playSetDone() {
-        soundPool.play(setDoneSoundId, 1f, 1f, 1, 0, 1f)
-    }
+    fun playRepScore() = playRaw(R.raw.exercise_rep_score)
+
+    fun playSetDone() = playRaw(R.raw.exercise_set_done)
 
     fun release() {
-        soundPool.release()
+        runCatching { activePlayer?.release() }
+        activePlayer = null
     }
 }
 
@@ -58,6 +64,33 @@ fun resolveExerciseDemoVideoRes(exerciseName: String): Int {
         "straight" in normalized || "raise" in normalized || "raising" in normalized -> R.raw.demo_straight_leg_raising
         else -> R.raw.demo_straight_leg_raising
     }
+}
+
+@Composable
+fun LoopingExerciseVideoThumbnail(
+    exerciseName: String,
+    modifier: Modifier = Modifier
+) {
+    val videoRes = resolveExerciseDemoVideoRes(exerciseName)
+    AndroidView(
+        modifier = modifier,
+        factory = { ctx ->
+            VideoView(ctx).apply {
+                val uri = Uri.parse("android.resource://${ctx.packageName}/$videoRes")
+                setVideoURI(uri)
+                setOnPreparedListener { mp ->
+                    mp.isLooping = true
+                    mp.setVolume(0f, 0f)
+                    start()
+                }
+            }
+        },
+        update = { view ->
+            if (!view.isPlaying) {
+                runCatching { view.start() }
+            }
+        }
+    )
 }
 
 @Composable
@@ -98,10 +131,7 @@ fun FullScreenVideoDemoDialog(
                     .align(Alignment.TopEnd)
                     .padding(16.dp)
             ) {
-                PtCareTopBarPill(
-                    text = "Close",
-                    onClick = onDismiss
-                )
+                PtCareTopBarPill(text = "Close", onClick = onDismiss)
             }
         }
     }

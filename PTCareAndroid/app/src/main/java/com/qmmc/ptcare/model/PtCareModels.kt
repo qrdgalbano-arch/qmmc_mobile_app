@@ -1,4 +1,4 @@
-package com.qmmc.ptcare.model
+﻿package com.qmmc.ptcare.model
 
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
@@ -25,6 +25,7 @@ data class PatientProfile(
     val attendingTherapist: String,
     val diagnosisTitle: String,
     val diagnosisNotes: String,
+    val ptRecommendation: String = "Perform your prescribed lower-limb exercises daily at a slow, controlled pace. Apply ice for 15 minutes after sessions if mild swelling occurs, avoid high-impact movements, and report any sharp or worsening pain to your attending physical therapist.",
     val hospitalDepartment: String,
     val contactPhone: String,
     val contactHours: String
@@ -133,3 +134,4 @@ data class PtCareUiState(
         get() = selectedDay.exercises.firstOrNull { it.id == selectedExerciseId }
             ?: selectedDay.exercises.first()
 }
+
